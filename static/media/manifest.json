@@ -1,0 +1,1598 @@
+{
+ "clips": [
+  {
+   "name": "apple-41069042-5727--1",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "cabinet",
+   "instruction": null,
+   "classes": [
+    "cabinet"
+   ],
+   "video": "static/media/scene_grounding/apple-41069042-5727--1/viz.mp4",
+   "poster": "static/media/scene_grounding/apple-41069042-5727--1/poster.jpg",
+   "w": 960,
+   "h": 1280,
+   "frames": 40,
+   "fps": 60.02198607548442,
+   "matches": 80,
+   "visible": 80,
+   "all_gt": 120,
+   "prominent_matches": 80,
+   "median_iou": 0.6939581010541931,
+   "per_frame": 2
+  },
+  {
+   "name": "apple-41069051-3152--18",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "bathtub, sink",
+   "instruction": null,
+   "classes": [
+    "bathtub",
+    "sink"
+   ],
+   "video": "static/media/scene_grounding/apple-41069051-3152--18/viz.mp4",
+   "poster": "static/media/scene_grounding/apple-41069051-3152--18/poster.jpg",
+   "w": 1280,
+   "h": 960,
+   "frames": 54,
+   "fps": 60.02426857219936,
+   "matches": 108,
+   "visible": 108,
+   "all_gt": 108,
+   "prominent_matches": 108,
+   "median_iou": 0.657005174319572,
+   "per_frame": 2
+  },
+  {
+   "name": "apple-42444966-2623--8",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "chair",
+   "instruction": null,
+   "classes": [
+    "chair"
+   ],
+   "video": "static/media/scene_grounding/apple-42444966-2623--8/viz.mp4",
+   "poster": "static/media/scene_grounding/apple-42444966-2623--8/poster.jpg",
+   "w": 1280,
+   "h": 960,
+   "frames": 40,
+   "fps": 60.02198607548573,
+   "matches": 80,
+   "visible": 89,
+   "all_gt": 237,
+   "prominent_matches": 80,
+   "median_iou": 0.690653195956765,
+   "per_frame": 2
+  },
+  {
+   "name": "apple-42445026-1249--0",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "table, chair",
+   "instruction": null,
+   "classes": [
+    "table",
+    "chair"
+   ],
+   "video": "static/media/scene_grounding/apple-42445026-1249--0/viz.mp4",
+   "poster": "static/media/scene_grounding/apple-42445026-1249--0/poster.jpg",
+   "w": 960,
+   "h": 1280,
+   "frames": 72,
+   "fps": 60.02113420218384,
+   "matches": 144,
+   "visible": 144,
+   "all_gt": 144,
+   "prominent_matches": 144,
+   "median_iou": 0.6441862738459869,
+   "per_frame": 2
+  },
+  {
+   "name": "apple-42446100-5919--7",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "sink, cabinet",
+   "instruction": null,
+   "classes": [
+    "sink",
+    "cabinet"
+   ],
+   "video": "static/media/scene_grounding/apple-42446100-5919--7/viz.mp4",
+   "poster": "static/media/scene_grounding/apple-42446100-5919--7/poster.jpg",
+   "w": 960,
+   "h": 1280,
+   "frames": 49,
+   "fps": 60.02232973576575,
+   "matches": 147,
+   "visible": 147,
+   "all_gt": 207,
+   "prominent_matches": 147,
+   "median_iou": 0.6040923321553605,
+   "per_frame": 3
+  },
+  {
+   "name": "apple-42446103-5205--14",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "cabinet",
+   "instruction": null,
+   "classes": [
+    "cabinet"
+   ],
+   "video": "static/media/scene_grounding/apple-42446103-5205--14/viz.mp4",
+   "poster": "static/media/scene_grounding/apple-42446103-5205--14/poster.jpg",
+   "w": 960,
+   "h": 1280,
+   "frames": 58,
+   "fps": 60.02256487401246,
+   "matches": 116,
+   "visible": 109,
+   "all_gt": 116,
+   "prominent_matches": 109,
+   "median_iou": 0.7094908234104836,
+   "per_frame": 2
+  },
+  {
+   "name": "apple-42446519-1298--0",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "chair, table",
+   "instruction": null,
+   "classes": [
+    "chair",
+    "table"
+   ],
+   "video": "static/media/scene_grounding/apple-42446519-1298--0/viz.mp4",
+   "poster": "static/media/scene_grounding/apple-42446519-1298--0/poster.jpg",
+   "w": 1280,
+   "h": 960,
+   "frames": 40,
+   "fps": 60.0219860754854,
+   "matches": 80,
+   "visible": 80,
+   "all_gt": 82,
+   "prominent_matches": 80,
+   "median_iou": 0.7043200793639057,
+   "per_frame": 2
+  },
+  {
+   "name": "apple-42446541-9106--0",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "oven, cabinet",
+   "instruction": null,
+   "classes": [
+    "oven",
+    "cabinet"
+   ],
+   "video": "static/media/scene_grounding/apple-42446541-9106--0/viz.mp4",
+   "poster": "static/media/scene_grounding/apple-42446541-9106--0/poster.jpg",
+   "w": 1280,
+   "h": 960,
+   "frames": 70,
+   "fps": 60.02485501242655,
+   "matches": 140,
+   "visible": 140,
+   "all_gt": 258,
+   "prominent_matches": 140,
+   "median_iou": 0.6208947144342816,
+   "per_frame": 2
+  },
+  {
+   "name": "apple-42897521-121--33",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "cabinet, sink",
+   "instruction": null,
+   "classes": [
+    "cabinet",
+    "sink"
+   ],
+   "video": "static/media/scene_grounding/apple-42897521-121--33/viz.mp4",
+   "poster": "static/media/scene_grounding/apple-42897521-121--33/poster.jpg",
+   "w": 1280,
+   "h": 960,
+   "frames": 39,
+   "fps": 60.02256487401278,
+   "matches": 117,
+   "visible": 85,
+   "all_gt": 117,
+   "prominent_matches": 85,
+   "median_iou": 0.6763273023503386,
+   "per_frame": 3
+  },
+  {
+   "name": "apple-42897559-901--0",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "cabinet",
+   "instruction": null,
+   "classes": [
+    "cabinet"
+   ],
+   "video": "static/media/scene_grounding/apple-42897559-901--0/viz.mp4",
+   "poster": "static/media/scene_grounding/apple-42897559-901--0/poster.jpg",
+   "w": 1280,
+   "h": 960,
+   "frames": 67,
+   "fps": 60.02598527501084,
+   "matches": 134,
+   "visible": 134,
+   "all_gt": 156,
+   "prominent_matches": 134,
+   "median_iou": 0.6372823473090403,
+   "per_frame": 2
+  },
+  {
+   "name": "apple-42898817-2929--8",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "machine, sink, cabinet",
+   "instruction": null,
+   "classes": [
+    "machine",
+    "sink",
+    "cabinet"
+   ],
+   "video": "static/media/scene_grounding/apple-42898817-2929--8/viz.mp4",
+   "poster": "static/media/scene_grounding/apple-42898817-2929--8/poster.jpg",
+   "w": 1280,
+   "h": 960,
+   "frames": 64,
+   "fps": 60.02722323048987,
+   "matches": 192,
+   "visible": 128,
+   "all_gt": 192,
+   "prominent_matches": 128,
+   "median_iou": 0.6113891840859409,
+   "per_frame": 3
+  },
+  {
+   "name": "apple-42898822-2318--6",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "toilet, cabinet, sink",
+   "instruction": null,
+   "classes": [
+    "toilet",
+    "cabinet",
+    "sink"
+   ],
+   "video": "static/media/scene_grounding/apple-42898822-2318--6/viz.mp4",
+   "poster": "static/media/scene_grounding/apple-42898822-2318--6/poster.jpg",
+   "w": 1280,
+   "h": 960,
+   "frames": 66,
+   "fps": 60.02308580223148,
+   "matches": 198,
+   "visible": 188,
+   "all_gt": 198,
+   "prominent_matches": 188,
+   "median_iou": 0.692217184019913,
+   "per_frame": 3
+  },
+  {
+   "name": "apple-45260856-3278--13",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "chair",
+   "instruction": null,
+   "classes": [
+    "chair"
+   ],
+   "video": "static/media/scene_grounding/apple-45260856-3278--13/viz.mp4",
+   "poster": "static/media/scene_grounding/apple-45260856-3278--13/poster.jpg",
+   "w": 1280,
+   "h": 960,
+   "frames": 59,
+   "fps": 60.0258732212159,
+   "matches": 118,
+   "visible": 111,
+   "all_gt": 118,
+   "prominent_matches": 111,
+   "median_iou": 0.712952331966881,
+   "per_frame": 2
+  },
+  {
+   "name": "apple-45261142-1675--13",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "chair",
+   "instruction": null,
+   "classes": [
+    "chair"
+   ],
+   "video": "static/media/scene_grounding/apple-45261142-1675--13/viz.mp4",
+   "poster": "static/media/scene_grounding/apple-45261142-1675--13/poster.jpg",
+   "w": 960,
+   "h": 1280,
+   "frames": 40,
+   "fps": 60.02198607548573,
+   "matches": 80,
+   "visible": 63,
+   "all_gt": 118,
+   "prominent_matches": 63,
+   "median_iou": 0.6275253353858041,
+   "per_frame": 2
+  },
+  {
+   "name": "apple-45261181-277--15",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "toilet, cabinet",
+   "instruction": null,
+   "classes": [
+    "toilet",
+    "cabinet"
+   ],
+   "video": "static/media/scene_grounding/apple-45261181-277--15/viz.mp4",
+   "poster": "static/media/scene_grounding/apple-45261181-277--15/poster.jpg",
+   "w": 1280,
+   "h": 960,
+   "frames": 40,
+   "fps": 60.021986075485565,
+   "matches": 80,
+   "visible": 80,
+   "all_gt": 89,
+   "prominent_matches": 80,
+   "median_iou": 0.724566978535512,
+   "per_frame": 2
+  },
+  {
+   "name": "apple-45261193-3470--0",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "cabinet",
+   "instruction": null,
+   "classes": [
+    "cabinet"
+   ],
+   "video": "static/media/scene_grounding/apple-45261193-3470--0/viz.mp4",
+   "poster": "static/media/scene_grounding/apple-45261193-3470--0/poster.jpg",
+   "w": 960,
+   "h": 1280,
+   "frames": 43,
+   "fps": 60.02552105487026,
+   "matches": 86,
+   "visible": 86,
+   "all_gt": 86,
+   "prominent_matches": 86,
+   "median_iou": 0.5908207754579397,
+   "per_frame": 2
+  },
+  {
+   "name": "apple-45662944-2078--12",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "table, chair",
+   "instruction": null,
+   "classes": [
+    "table",
+    "chair"
+   ],
+   "video": "static/media/scene_grounding/apple-45662944-2078--12/viz.mp4",
+   "poster": "static/media/scene_grounding/apple-45662944-2078--12/poster.jpg",
+   "w": 960,
+   "h": 1280,
+   "frames": 46,
+   "fps": 60.02858504049529,
+   "matches": 92,
+   "visible": 92,
+   "all_gt": 92,
+   "prominent_matches": 92,
+   "median_iou": 0.6546657201173225,
+   "per_frame": 2
+  },
+  {
+   "name": "apple-45663114-2258--23",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "toilet, bathtub",
+   "instruction": null,
+   "classes": [
+    "toilet",
+    "bathtub"
+   ],
+   "video": "static/media/scene_grounding/apple-45663114-2258--23/viz.mp4",
+   "poster": "static/media/scene_grounding/apple-45663114-2258--23/poster.jpg",
+   "w": 1280,
+   "h": 960,
+   "frames": 40,
+   "fps": 60.02748511223126,
+   "matches": 80,
+   "visible": 76,
+   "all_gt": 92,
+   "prominent_matches": 76,
+   "median_iou": 0.7285027903339311,
+   "per_frame": 2
+  },
+  {
+   "name": "apple-45663164-4256--33",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "refrigerator, dishwasher, sink",
+   "instruction": null,
+   "classes": [
+    "refrigerator",
+    "dishwasher",
+    "sink"
+   ],
+   "video": "static/media/scene_grounding/apple-45663164-4256--33/viz.mp4",
+   "poster": "static/media/scene_grounding/apple-45663164-4256--33/poster.jpg",
+   "w": 1280,
+   "h": 960,
+   "frames": 39,
+   "fps": 60.02256487401291,
+   "matches": 117,
+   "visible": 78,
+   "all_gt": 117,
+   "prominent_matches": 78,
+   "median_iou": 0.6708039603590472,
+   "per_frame": 3
+  },
+  {
+   "name": "apple-47204552-7360--25",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "cabinet, oven",
+   "instruction": null,
+   "classes": [
+    "cabinet",
+    "oven"
+   ],
+   "video": "static/media/scene_grounding/apple-47204552-7360--25/viz.mp4",
+   "poster": "static/media/scene_grounding/apple-47204552-7360--25/poster.jpg",
+   "w": 1280,
+   "h": 960,
+   "frames": 40,
+   "fps": 60.02198607548573,
+   "matches": 80,
+   "visible": 80,
+   "all_gt": 130,
+   "prominent_matches": 80,
+   "median_iou": 0.5822646939345613,
+   "per_frame": 2
+  },
+  {
+   "name": "apple-47430036-4238--0",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "table, stool",
+   "instruction": null,
+   "classes": [
+    "table",
+    "stool"
+   ],
+   "video": "static/media/scene_grounding/apple-47430036-4238--0/viz.mp4",
+   "poster": "static/media/scene_grounding/apple-47430036-4238--0/poster.jpg",
+   "w": 1280,
+   "h": 960,
+   "frames": 72,
+   "fps": 60.02415458937187,
+   "matches": 144,
+   "visible": 144,
+   "all_gt": 179,
+   "prominent_matches": 144,
+   "median_iou": 0.6480937286349906,
+   "per_frame": 2
+  },
+  {
+   "name": "apple-47895355-8020--23",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "sink",
+   "instruction": null,
+   "classes": [
+    "sink"
+   ],
+   "video": "static/media/scene_grounding/apple-47895355-8020--23/viz.mp4",
+   "poster": "static/media/scene_grounding/apple-47895355-8020--23/poster.jpg",
+   "w": 1280,
+   "h": 960,
+   "frames": 49,
+   "fps": 60.02679767753465,
+   "matches": 98,
+   "visible": 98,
+   "all_gt": 167,
+   "prominent_matches": 98,
+   "median_iou": 0.6642167882415613,
+   "per_frame": 2
+  },
+  {
+   "name": "apple-47895783-1057--1",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "sink, cabinet",
+   "instruction": null,
+   "classes": [
+    "sink",
+    "cabinet"
+   ],
+   "video": "static/media/scene_grounding/apple-47895783-1057--1/viz.mp4",
+   "poster": "static/media/scene_grounding/apple-47895783-1057--1/poster.jpg",
+   "w": 1280,
+   "h": 960,
+   "frames": 43,
+   "fps": 60.02041510717914,
+   "matches": 86,
+   "visible": 86,
+   "all_gt": 129,
+   "prominent_matches": 86,
+   "median_iou": 0.6955876122501135,
+   "per_frame": 2
+  },
+  {
+   "name": "apple-48458656-1597--32",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "toilet, cabinet",
+   "instruction": null,
+   "classes": [
+    "toilet",
+    "cabinet"
+   ],
+   "video": "static/media/scene_grounding/apple-48458656-1597--32/viz.mp4",
+   "poster": "static/media/scene_grounding/apple-48458656-1597--32/poster.jpg",
+   "w": 960,
+   "h": 1280,
+   "frames": 40,
+   "fps": 60.0219860754854,
+   "matches": 80,
+   "visible": 80,
+   "all_gt": 120,
+   "prominent_matches": 80,
+   "median_iou": 0.6508907367753959,
+   "per_frame": 2
+  },
+  {
+   "name": "av2-02a00399-3857-444e-8db3-a8f58489c394-315966079049927216--1",
+   "group": "scene_grounding",
+   "dataset": "Argoverse 2",
+   "prompt": "regular vehicle",
+   "instruction": null,
+   "classes": [
+    "regular vehicle"
+   ],
+   "video": "static/media/scene_grounding/av2-02a00399-3857-444e-8db3-a8f58489c394-315966079049927216--1/viz.mp4",
+   "poster": "static/media/scene_grounding/av2-02a00399-3857-444e-8db3-a8f58489c394-315966079049927216--1/poster.jpg",
+   "w": 968,
+   "h": 1280,
+   "frames": 28,
+   "fps": 19.999999866666666,
+   "matches": 84,
+   "visible": 74,
+   "all_gt": 392,
+   "prominent_matches": 74,
+   "median_iou": 0.6353842037818318,
+   "per_frame": 3
+  },
+  {
+   "name": "av2-070bbf42-31d3-3aa9-aca4-c262afc9077d-315970822149927218--1",
+   "group": "scene_grounding",
+   "dataset": "Argoverse 2",
+   "prompt": "regular vehicle",
+   "instruction": null,
+   "classes": [
+    "regular vehicle"
+   ],
+   "video": "static/media/scene_grounding/av2-070bbf42-31d3-3aa9-aca4-c262afc9077d-315970822149927218--1/viz.mp4",
+   "poster": "static/media/scene_grounding/av2-070bbf42-31d3-3aa9-aca4-c262afc9077d-315970822149927218--1/poster.jpg",
+   "w": 968,
+   "h": 1280,
+   "frames": 16,
+   "fps": 20.000000186666668,
+   "matches": 80,
+   "visible": 56,
+   "all_gt": 754,
+   "prominent_matches": 52,
+   "median_iou": 0.7295509376770628,
+   "per_frame": 5
+  },
+  {
+   "name": "av2-19f53e16-9f99-3035-9672-7e860f3b0048-315969255149927220--0",
+   "group": "scene_grounding",
+   "dataset": "Argoverse 2",
+   "prompt": "regular vehicle",
+   "instruction": null,
+   "classes": [
+    "regular vehicle"
+   ],
+   "video": "static/media/scene_grounding/av2-19f53e16-9f99-3035-9672-7e860f3b0048-315969255149927220--0/viz.mp4",
+   "poster": "static/media/scene_grounding/av2-19f53e16-9f99-3035-9672-7e860f3b0048-315969255149927220--0/poster.jpg",
+   "w": 968,
+   "h": 1280,
+   "frames": 16,
+   "fps": 19.99999997333333,
+   "matches": 64,
+   "visible": 76,
+   "all_gt": 651,
+   "prominent_matches": 64,
+   "median_iou": 0.6760766365620732,
+   "per_frame": 4
+  },
+  {
+   "name": "av2-20bcd747-ef60-391a-9f4a-ae99f049c260-315974696249927223--9",
+   "group": "scene_grounding",
+   "dataset": "Argoverse 2",
+   "prompt": "regular vehicle",
+   "instruction": null,
+   "classes": [
+    "regular vehicle"
+   ],
+   "video": "static/media/scene_grounding/av2-20bcd747-ef60-391a-9f4a-ae99f049c260-315974696249927223--9/viz.mp4",
+   "poster": "static/media/scene_grounding/av2-20bcd747-ef60-391a-9f4a-ae99f049c260-315974696249927223--9/poster.jpg",
+   "w": 968,
+   "h": 1280,
+   "frames": 16,
+   "fps": 20.00000016,
+   "matches": 80,
+   "visible": 80,
+   "all_gt": 460,
+   "prominent_matches": 64,
+   "median_iou": 0.6763138522669365,
+   "per_frame": 5
+  },
+  {
+   "name": "av2-29a00842-ead2-3050-b587-c5ef507e4125-315966346849927220--2",
+   "group": "scene_grounding",
+   "dataset": "Argoverse 2",
+   "prompt": "regular vehicle",
+   "instruction": null,
+   "classes": [
+    "regular vehicle"
+   ],
+   "video": "static/media/scene_grounding/av2-29a00842-ead2-3050-b587-c5ef507e4125-315966346849927220--2/viz.mp4",
+   "poster": "static/media/scene_grounding/av2-29a00842-ead2-3050-b587-c5ef507e4125-315966346849927220--2/poster.jpg",
+   "w": 968,
+   "h": 1280,
+   "frames": 22,
+   "fps": 20.000000095238093,
+   "matches": 110,
+   "visible": 100,
+   "all_gt": 1239,
+   "prominent_matches": 100,
+   "median_iou": 0.6603712342587149,
+   "per_frame": 5
+  },
+  {
+   "name": "av2-3b3570b4-7b0b-3268-a571-b0889dbf40b6-315971923449927216--0",
+   "group": "scene_grounding",
+   "dataset": "Argoverse 2",
+   "prompt": "truck, regular vehicle",
+   "instruction": null,
+   "classes": [
+    "truck",
+    "regular vehicle"
+   ],
+   "video": "static/media/scene_grounding/av2-3b3570b4-7b0b-3268-a571-b0889dbf40b6-315971923449927216--0/viz.mp4",
+   "poster": "static/media/scene_grounding/av2-3b3570b4-7b0b-3268-a571-b0889dbf40b6-315971923449927216--0/poster.jpg",
+   "w": 968,
+   "h": 1280,
+   "frames": 16,
+   "fps": 20.0,
+   "matches": 32,
+   "visible": 33,
+   "all_gt": 307,
+   "prominent_matches": 32,
+   "median_iou": 0.6399572064554554,
+   "per_frame": 2
+  },
+  {
+   "name": "av2-58e82365-03bc-3b2f-b55a-a4ad0e3e792d-315968803749927211--1",
+   "group": "scene_grounding",
+   "dataset": "Argoverse 2",
+   "prompt": "large vehicle, regular vehicle",
+   "instruction": null,
+   "classes": [
+    "large vehicle",
+    "regular vehicle"
+   ],
+   "video": "static/media/scene_grounding/av2-58e82365-03bc-3b2f-b55a-a4ad0e3e792d-315968803749927211--1/viz.mp4",
+   "poster": "static/media/scene_grounding/av2-58e82365-03bc-3b2f-b55a-a4ad0e3e792d-315968803749927211--1/poster.jpg",
+   "w": 968,
+   "h": 1280,
+   "frames": 16,
+   "fps": 19.99999976,
+   "matches": 32,
+   "visible": 32,
+   "all_gt": 144,
+   "prominent_matches": 32,
+   "median_iou": 0.5875874465945338,
+   "per_frame": 2
+  },
+  {
+   "name": "av2-5c0584a3-52a6-3029-b6ff-ca45a19d8aa6-315967118049927216--0",
+   "group": "scene_grounding",
+   "dataset": "Argoverse 2",
+   "prompt": "box truck, regular vehicle",
+   "instruction": null,
+   "classes": [
+    "box truck",
+    "regular vehicle"
+   ],
+   "video": "static/media/scene_grounding/av2-5c0584a3-52a6-3029-b6ff-ca45a19d8aa6-315967118049927216--0/viz.mp4",
+   "poster": "static/media/scene_grounding/av2-5c0584a3-52a6-3029-b6ff-ca45a19d8aa6-315967118049927216--0/poster.jpg",
+   "w": 968,
+   "h": 1280,
+   "frames": 16,
+   "fps": 20.000000186666664,
+   "matches": 32,
+   "visible": 39,
+   "all_gt": 498,
+   "prominent_matches": 32,
+   "median_iou": 0.5793767554550187,
+   "per_frame": 2
+  },
+  {
+   "name": "av2-6f128f23-ee40-3ea9-8c50-c9cdb9d3e8b6-315967393449927215--3",
+   "group": "scene_grounding",
+   "dataset": "Argoverse 2",
+   "prompt": "regular vehicle",
+   "instruction": null,
+   "classes": [
+    "regular vehicle"
+   ],
+   "video": "static/media/scene_grounding/av2-6f128f23-ee40-3ea9-8c50-c9cdb9d3e8b6-315967393449927215--3/viz.mp4",
+   "poster": "static/media/scene_grounding/av2-6f128f23-ee40-3ea9-8c50-c9cdb9d3e8b6-315967393449927215--3/poster.jpg",
+   "w": 968,
+   "h": 1280,
+   "frames": 28,
+   "fps": 19.999999881481482,
+   "matches": 168,
+   "visible": 103,
+   "all_gt": 756,
+   "prominent_matches": 103,
+   "median_iou": 0.5856359179757268,
+   "per_frame": 6
+  },
+  {
+   "name": "av2-7de2e535-81df-3d5f-a5ca-62e4b940eb54-315971801149927220--17",
+   "group": "scene_grounding",
+   "dataset": "Argoverse 2",
+   "prompt": "regular vehicle, box truck",
+   "instruction": null,
+   "classes": [
+    "regular vehicle",
+    "box truck"
+   ],
+   "video": "static/media/scene_grounding/av2-7de2e535-81df-3d5f-a5ca-62e4b940eb54-315971801149927220--17/viz.mp4",
+   "poster": "static/media/scene_grounding/av2-7de2e535-81df-3d5f-a5ca-62e4b940eb54-315971801149927220--17/poster.jpg",
+   "w": 968,
+   "h": 1280,
+   "frames": 14,
+   "fps": 19.999999938461535,
+   "matches": 28,
+   "visible": 34,
+   "all_gt": 223,
+   "prominent_matches": 28,
+   "median_iou": 0.6707393925455085,
+   "per_frame": 2
+  },
+  {
+   "name": "av2-7e4d67b3-c3cc-3288-afe5-043602ea3c70-315969984349927213--16",
+   "group": "scene_grounding",
+   "dataset": "Argoverse 2",
+   "prompt": "regular vehicle",
+   "instruction": null,
+   "classes": [
+    "regular vehicle"
+   ],
+   "video": "static/media/scene_grounding/av2-7e4d67b3-c3cc-3288-afe5-043602ea3c70-315969984349927213--16/viz.mp4",
+   "poster": "static/media/scene_grounding/av2-7e4d67b3-c3cc-3288-afe5-043602ea3c70-315969984349927213--16/poster.jpg",
+   "w": 968,
+   "h": 1280,
+   "frames": 15,
+   "fps": 20.000000057142852,
+   "matches": 45,
+   "visible": 43,
+   "all_gt": 989,
+   "prominent_matches": 43,
+   "median_iou": 0.6369868520086067,
+   "per_frame": 3
+  },
+  {
+   "name": "av2-a91d4c7b-bf55-3a0e-9eba-1a43577bcca8-315970695849927209--9",
+   "group": "scene_grounding",
+   "dataset": "Argoverse 2",
+   "prompt": "regular vehicle, box truck",
+   "instruction": null,
+   "classes": [
+    "regular vehicle",
+    "box truck"
+   ],
+   "video": "static/media/scene_grounding/av2-a91d4c7b-bf55-3a0e-9eba-1a43577bcca8-315970695849927209--9/viz.mp4",
+   "poster": "static/media/scene_grounding/av2-a91d4c7b-bf55-3a0e-9eba-1a43577bcca8-315970695849927209--9/poster.jpg",
+   "w": 968,
+   "h": 1280,
+   "frames": 16,
+   "fps": 19.999999680000002,
+   "matches": 64,
+   "visible": 64,
+   "all_gt": 258,
+   "prominent_matches": 64,
+   "median_iou": 0.6634067330768134,
+   "per_frame": 4
+  },
+  {
+   "name": "av2-b2053fdc-0b94-30bc-aee7-5bc6fb7e9f52-315968157249927221--1",
+   "group": "scene_grounding",
+   "dataset": "Argoverse 2",
+   "prompt": "regular vehicle",
+   "instruction": null,
+   "classes": [
+    "regular vehicle"
+   ],
+   "video": "static/media/scene_grounding/av2-b2053fdc-0b94-30bc-aee7-5bc6fb7e9f52-315968157249927221--1/viz.mp4",
+   "poster": "static/media/scene_grounding/av2-b2053fdc-0b94-30bc-aee7-5bc6fb7e9f52-315968157249927221--1/poster.jpg",
+   "w": 968,
+   "h": 1280,
+   "frames": 16,
+   "fps": 19.999999919999997,
+   "matches": 48,
+   "visible": 47,
+   "all_gt": 247,
+   "prominent_matches": 40,
+   "median_iou": 0.6197967228299455,
+   "per_frame": 3
+  },
+  {
+   "name": "av2-b6500255-eba3-3f77-acfd-626c07aa8621-315975544649927214--8",
+   "group": "scene_grounding",
+   "dataset": "Argoverse 2",
+   "prompt": "regular vehicle",
+   "instruction": null,
+   "classes": [
+    "regular vehicle"
+   ],
+   "video": "static/media/scene_grounding/av2-b6500255-eba3-3f77-acfd-626c07aa8621-315975544649927214--8/viz.mp4",
+   "poster": "static/media/scene_grounding/av2-b6500255-eba3-3f77-acfd-626c07aa8621-315975544649927214--8/poster.jpg",
+   "w": 968,
+   "h": 1280,
+   "frames": 16,
+   "fps": 19.99999984,
+   "matches": 96,
+   "visible": 85,
+   "all_gt": 523,
+   "prominent_matches": 75,
+   "median_iou": 0.6547263726781203,
+   "per_frame": 6
+  },
+  {
+   "name": "av2-cae56e40-8470-3c9c-af75-6e444189488f-315967276649927217--6",
+   "group": "scene_grounding",
+   "dataset": "Argoverse 2",
+   "prompt": "regular vehicle",
+   "instruction": null,
+   "classes": [
+    "regular vehicle"
+   ],
+   "video": "static/media/scene_grounding/av2-cae56e40-8470-3c9c-af75-6e444189488f-315967276649927217--6/viz.mp4",
+   "poster": "static/media/scene_grounding/av2-cae56e40-8470-3c9c-af75-6e444189488f-315967276649927217--6/poster.jpg",
+   "w": 968,
+   "h": 1280,
+   "frames": 16,
+   "fps": 20.00000024,
+   "matches": 64,
+   "visible": 47,
+   "all_gt": 553,
+   "prominent_matches": 39,
+   "median_iou": 0.58659977637076,
+   "per_frame": 4
+  },
+  {
+   "name": "av2-e0ea281b-6956-3605-b720-71b54ec87d25-315971665549927218--17",
+   "group": "scene_grounding",
+   "dataset": "Argoverse 2",
+   "prompt": "box truck, regular vehicle",
+   "instruction": null,
+   "classes": [
+    "box truck",
+    "regular vehicle"
+   ],
+   "video": "static/media/scene_grounding/av2-e0ea281b-6956-3605-b720-71b54ec87d25-315971665549927218--17/viz.mp4",
+   "poster": "static/media/scene_grounding/av2-e0ea281b-6956-3605-b720-71b54ec87d25-315971665549927218--17/poster.jpg",
+   "w": 968,
+   "h": 1280,
+   "frames": 14,
+   "fps": 19.99999996923077,
+   "matches": 42,
+   "visible": 28,
+   "all_gt": 400,
+   "prominent_matches": 28,
+   "median_iou": 0.6358987107186649,
+   "per_frame": 3
+  },
+  {
+   "name": "av2-e2e921fe-e489-3656-a0a2-5e17bd399ddf-315966483549927218--11",
+   "group": "scene_grounding",
+   "dataset": "Argoverse 2",
+   "prompt": "regular vehicle",
+   "instruction": null,
+   "classes": [
+    "regular vehicle"
+   ],
+   "video": "static/media/scene_grounding/av2-e2e921fe-e489-3656-a0a2-5e17bd399ddf-315966483549927218--11/viz.mp4",
+   "poster": "static/media/scene_grounding/av2-e2e921fe-e489-3656-a0a2-5e17bd399ddf-315966483549927218--11/poster.jpg",
+   "w": 968,
+   "h": 1280,
+   "frames": 16,
+   "fps": 19.99999992,
+   "matches": 48,
+   "visible": 50,
+   "all_gt": 253,
+   "prominent_matches": 48,
+   "median_iou": 0.6865935638252014,
+   "per_frame": 3
+  },
+  {
+   "name": "av2-e42aa296-0e5d-4733-87ec-131a82f917bc-315966267649927215--4",
+   "group": "scene_grounding",
+   "dataset": "Argoverse 2",
+   "prompt": "regular vehicle",
+   "instruction": null,
+   "classes": [
+    "regular vehicle"
+   ],
+   "video": "static/media/scene_grounding/av2-e42aa296-0e5d-4733-87ec-131a82f917bc-315966267649927215--4/viz.mp4",
+   "poster": "static/media/scene_grounding/av2-e42aa296-0e5d-4733-87ec-131a82f917bc-315966267649927215--4/poster.jpg",
+   "w": 968,
+   "h": 1280,
+   "frames": 19,
+   "fps": 20.000000177777782,
+   "matches": 95,
+   "visible": 109,
+   "all_gt": 1327,
+   "prominent_matches": 89,
+   "median_iou": 0.6373350757657474,
+   "per_frame": 5
+  },
+  {
+   "name": "av2-e50e7698-de3d-355f-aca2-eddd09c09533-315971204949927223--0",
+   "group": "scene_grounding",
+   "dataset": "Argoverse 2",
+   "prompt": "regular vehicle",
+   "instruction": null,
+   "classes": [
+    "regular vehicle"
+   ],
+   "video": "static/media/scene_grounding/av2-e50e7698-de3d-355f-aca2-eddd09c09533-315971204949927223--0/viz.mp4",
+   "poster": "static/media/scene_grounding/av2-e50e7698-de3d-355f-aca2-eddd09c09533-315971204949927223--0/poster.jpg",
+   "w": 968,
+   "h": 1280,
+   "frames": 16,
+   "fps": 19.999999680000005,
+   "matches": 96,
+   "visible": 65,
+   "all_gt": 400,
+   "prominent_matches": 65,
+   "median_iou": 0.6516702363271111,
+   "per_frame": 6
+  },
+  {
+   "name": "campus-16-8822--5",
+   "group": "scene_grounding",
+   "dataset": "CODa",
+   "prompt": "car",
+   "instruction": null,
+   "classes": [
+    "car"
+   ],
+   "video": "static/media/scene_grounding/campus-16-8822--5/viz.mp4",
+   "poster": "static/media/scene_grounding/campus-16-8822--5/poster.jpg",
+   "w": 1280,
+   "h": 1070,
+   "frames": 17,
+   "fps": 7.5,
+   "matches": 52,
+   "visible": 60,
+   "all_gt": 89,
+   "prominent_matches": 52,
+   "median_iou": 0.758195911710301,
+   "per_frame": 4
+  },
+  {
+   "name": "ref-apple-42444976-3638--0",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "“the chairs on the right side of the image”",
+   "instruction": "the chairs on the right side of the image",
+   "classes": [
+    "chair"
+   ],
+   "video": "static/media/scene_grounding/ref-apple-42444976-3638--0/viz.mp4",
+   "poster": "static/media/scene_grounding/ref-apple-42444976-3638--0/poster.jpg",
+   "w": 1280,
+   "h": 960,
+   "frames": 49,
+   "fps": 60.02679767753465,
+   "matches": 98,
+   "visible": 98,
+   "all_gt": 98,
+   "prominent_matches": 98,
+   "median_iou": 0.7489017513636718,
+   "per_frame": 2
+  },
+  {
+   "name": "ref-apple-42897561-1339--0",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "“the chairs on the right side of the image”",
+   "instruction": "the chairs on the right side of the image",
+   "classes": [
+    "chair"
+   ],
+   "video": "static/media/scene_grounding/ref-apple-42897561-1339--0/viz.mp4",
+   "poster": "static/media/scene_grounding/ref-apple-42897561-1339--0/poster.jpg",
+   "w": 1280,
+   "h": 960,
+   "frames": 43,
+   "fps": 60.02552105487026,
+   "matches": 86,
+   "visible": 86,
+   "all_gt": 86,
+   "prominent_matches": 86,
+   "median_iou": 0.7203641475884037,
+   "per_frame": 2
+  },
+  {
+   "name": "ref-apple-45261133-8439--0",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "“the chairs to the right of the table”",
+   "instruction": "the chairs to the right of the table",
+   "classes": [
+    "chair"
+   ],
+   "video": "static/media/scene_grounding/ref-apple-45261133-8439--0/viz.mp4",
+   "poster": "static/media/scene_grounding/ref-apple-45261133-8439--0/poster.jpg",
+   "w": 960,
+   "h": 1280,
+   "frames": 46,
+   "fps": 60.0238189757837,
+   "matches": 92,
+   "visible": 92,
+   "all_gt": 92,
+   "prominent_matches": 92,
+   "median_iou": 0.6476393962125413,
+   "per_frame": 2
+  },
+  {
+   "name": "ref-apple-45663165-1358--0",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "“the cabinets on the right side of the image”",
+   "instruction": "the cabinets on the right side of the image",
+   "classes": [
+    "cabinet"
+   ],
+   "video": "static/media/scene_grounding/ref-apple-45663165-1358--0/viz.mp4",
+   "poster": "static/media/scene_grounding/ref-apple-45663165-1358--0/poster.jpg",
+   "w": 1280,
+   "h": 960,
+   "frames": 49,
+   "fps": 60.02232973576468,
+   "matches": 98,
+   "visible": 98,
+   "all_gt": 98,
+   "prominent_matches": 98,
+   "median_iou": 0.6859804513528227,
+   "per_frame": 2
+  },
+  {
+   "name": "ref-apple-48458489-643--0",
+   "group": "scene_grounding",
+   "dataset": "ARKitScenes",
+   "prompt": "“the machines on the left side of the image”",
+   "instruction": "the machines on the left side of the image",
+   "classes": [
+    "machine"
+   ],
+   "video": "static/media/scene_grounding/ref-apple-48458489-643--0/viz.mp4",
+   "poster": "static/media/scene_grounding/ref-apple-48458489-643--0/poster.jpg",
+   "w": 960,
+   "h": 1280,
+   "frames": 49,
+   "fps": 60.02232973576468,
+   "matches": 98,
+   "visible": 98,
+   "all_gt": 98,
+   "prominent_matches": 98,
+   "median_iou": 0.6894696118904897,
+   "per_frame": 2
+  },
+  {
+   "name": "ref-campus-1-3325--2",
+   "group": "scene_grounding",
+   "dataset": "CODa",
+   "prompt": "“the benches on the left side of the image”",
+   "instruction": "the benches on the left side of the image",
+   "classes": [
+    "bench"
+   ],
+   "video": "static/media/scene_grounding/ref-campus-1-3325--2/viz.mp4",
+   "poster": "static/media/scene_grounding/ref-campus-1-3325--2/poster.jpg",
+   "w": 1280,
+   "h": 1070,
+   "frames": 30,
+   "fps": 8.275862068965518,
+   "matches": 50,
+   "visible": 50,
+   "all_gt": 50,
+   "prominent_matches": 50,
+   "median_iou": 0.7400570967652095,
+   "per_frame": 2
+  },
+  {
+   "name": "coda-new-16--5",
+   "group": "multi_object",
+   "dataset": "CODa",
+   "prompt": "tree, car",
+   "instruction": null,
+   "classes": [
+    "tree",
+    "car"
+   ],
+   "video": "static/media/multi_object/coda-new-16--5/viz.mp4",
+   "poster": "static/media/multi_object/coda-new-16--5/poster.jpg",
+   "w": 1280,
+   "h": 1070,
+   "frames": 14,
+   "fps": 6.153846153846153,
+   "stats": {
+    "angle_max": 6.719763807991059,
+    "angle_p95": 6.551152505702914,
+    "iou_min": 0.45811053850688416,
+    "iou_median": 0.7732507529455072,
+    "min_objects": 4,
+    "matches": 36,
+    "scene_gt": 39,
+    "all_gt": 57,
+    "query_gt": 39,
+    "recall_scene": 0.9230769230769231,
+    "recall_all": 0.631578947368421,
+    "recall_query": 0.9230769230769231,
+    "min_frame_scene_recall": 0.8,
+    "corner_motion_p95": 0.06009279103598927,
+    "directed_heading_max_deg": 6.299032182526843
+   }
+  },
+  {
+   "name": "objectron-shoe-33-8--1",
+   "group": "multi_object",
+   "dataset": "Objectron",
+   "prompt": "shoes",
+   "instruction": null,
+   "classes": [
+    "shoes"
+   ],
+   "video": "static/media/multi_object/objectron-shoe-33-8--1/viz.mp4",
+   "poster": "static/media/multi_object/objectron-shoe-33-8--1/poster.jpg",
+   "w": 960,
+   "h": 1280,
+   "frames": 53,
+   "fps": 29.9999884615429,
+   "stats": {
+    "angle_max": 9.045006495466907,
+    "angle_p95": 8.508935394554095,
+    "iou_min": 0.44831845153584937,
+    "iou_median": 0.6743891900703547,
+    "min_objects": 2,
+    "matches": 106,
+    "scene_gt": 106,
+    "all_gt": 106,
+    "query_gt": 106,
+    "recall_scene": 1.0,
+    "recall_all": 1.0,
+    "recall_query": 1.0,
+    "min_frame_scene_recall": 1,
+    "corner_motion_p95": 0.0318922809146888,
+    "directed_heading_max_deg": null
+   }
+  },
+  {
+   "name": "objectron-shoe-38-14--0",
+   "group": "multi_object",
+   "dataset": "Objectron",
+   "prompt": "shoes",
+   "instruction": null,
+   "classes": [
+    "shoes"
+   ],
+   "video": "static/media/multi_object/objectron-shoe-38-14--0/viz.mp4",
+   "poster": "static/media/multi_object/objectron-shoe-38-14--0/poster.jpg",
+   "w": 960,
+   "h": 1280,
+   "frames": 69,
+   "fps": 29.999995588235944,
+   "stats": {
+    "angle_max": 12.631703534215127,
+    "angle_p95": 9.087695067129994,
+    "iou_min": 0.46155860621581046,
+    "iou_median": 0.6680666795695179,
+    "min_objects": 2,
+    "matches": 138,
+    "scene_gt": 138,
+    "all_gt": 138,
+    "query_gt": 138,
+    "recall_scene": 1.0,
+    "recall_all": 1.0,
+    "recall_query": 1.0,
+    "min_frame_scene_recall": 1,
+    "corner_motion_p95": 0.02187953948333555,
+    "directed_heading_max_deg": null
+   }
+  },
+  {
+   "name": "validation-45663165--93",
+   "group": "multi_object",
+   "dataset": "ARKitScenes",
+   "prompt": "oven, cabinet",
+   "instruction": null,
+   "classes": [
+    "oven",
+    "cabinet"
+   ],
+   "video": "static/media/multi_object/validation-45663165--93/viz.mp4",
+   "poster": "static/media/multi_object/validation-45663165--93/poster.jpg",
+   "w": 1280,
+   "h": 960,
+   "frames": 53,
+   "fps": 60.024771761576915,
+   "stats": {
+    "angle_max": 8.117421977121438,
+    "angle_p95": 6.717832620418469,
+    "iou_min": 0.4488245135724883,
+    "iou_median": 0.6901739296397278,
+    "min_objects": 4,
+    "matches": 212,
+    "scene_gt": 212,
+    "all_gt": 212,
+    "query_gt": 212,
+    "recall_scene": 1.0,
+    "recall_all": 1.0,
+    "recall_query": 1.0,
+    "min_frame_scene_recall": 1,
+    "corner_motion_p95": 0.03685708651098927,
+    "directed_heading_max_deg": null
+   }
+  },
+  {
+   "name": "validation-47331266--69",
+   "group": "multi_object",
+   "dataset": "ARKitScenes",
+   "prompt": "table, sofa",
+   "instruction": null,
+   "classes": [
+    "table",
+    "sofa"
+   ],
+   "video": "static/media/multi_object/validation-47331266--69/viz.mp4",
+   "poster": "static/media/multi_object/validation-47331266--69/poster.jpg",
+   "w": 1280,
+   "h": 960,
+   "frames": 41,
+   "fps": 60.02139762825472,
+   "stats": {
+    "angle_max": 7.703246501339387,
+    "angle_p95": 7.105125392050397,
+    "iou_min": 0.486903303727707,
+    "iou_median": 0.6604826521959257,
+    "min_objects": 2,
+    "matches": 82,
+    "scene_gt": 105,
+    "all_gt": 105,
+    "query_gt": 105,
+    "recall_scene": 0.780952380952381,
+    "recall_all": 0.780952380952381,
+    "recall_query": 0.780952380952381,
+    "min_frame_scene_recall": 0.6666666666666666,
+    "corner_motion_p95": 0.026770218651269415,
+    "directed_heading_max_deg": null
+   }
+  },
+  {
+   "name": "davis-cows",
+   "group": "highfps_demo",
+   "dataset": "DAVIS",
+   "prompt": "cow",
+   "instruction": null,
+   "classes": [
+    "cow"
+   ],
+   "video": "static/media/highfps_demo/davis-cows/viz.mp4",
+   "poster": "static/media/highfps_demo/davis-cows/poster.jpg",
+   "w": 1280,
+   "h": 720,
+   "frames": 58,
+   "fps": 24.0
+  },
+  {
+   "name": "grocery-store",
+   "group": "highfps_demo",
+   "dataset": "Grocery aisle, 4K",
+   "prompt": "person, shopping cart",
+   "instruction": null,
+   "classes": [
+    "person",
+    "shopping cart"
+   ],
+   "video": "static/media/highfps_demo/grocery-store/viz.mp4",
+   "poster": "static/media/highfps_demo/grocery-store/poster.jpg",
+   "w": 1280,
+   "h": 720,
+   "frames": 72,
+   "fps": 29.970034186944655
+  },
+  {
+   "name": "coda-robot-8-000034-couch",
+   "group": "hard_clips",
+   "dataset": "CODa, indoor mobile robot",
+   "prompt": "couch",
+   "instruction": null,
+   "classes": [
+    "couch"
+   ],
+   "video": "static/media/hard_clips/coda-robot-8-000034-couch/viz.mp4",
+   "poster": "static/media/hard_clips/coda-robot-8-000034-couch/poster.jpg",
+   "w": 1280,
+   "h": 1070,
+   "frames": 34,
+   "fps": 6.67,
+   "median_iou": 0.708461537677609
+  }
+ ],
+ "stills": [
+  {
+   "name": "ARKitScenes-228409",
+   "image": "static/media/stills/ARKitScenes-228409.jpg",
+   "w": 960,
+   "h": 1280,
+   "query": null,
+   "classes": [
+    "cabinet",
+    "refrigerator"
+   ],
+   "dataset": "ARKitScenes",
+   "n": 4
+  },
+  {
+   "name": "ARKitScenes-229825",
+   "image": "static/media/stills/ARKitScenes-229825.jpg",
+   "w": 1280,
+   "h": 960,
+   "query": null,
+   "classes": [
+    "chair",
+    "table"
+   ],
+   "dataset": "ARKitScenes",
+   "n": 5
+  },
+  {
+   "name": "ARKitScenes-231204",
+   "image": "static/media/stills/ARKitScenes-231204.jpg",
+   "w": 1280,
+   "h": 960,
+   "query": null,
+   "classes": [
+    "cabinet",
+    "oven"
+   ],
+   "dataset": "ARKitScenes",
+   "n": 5
+  },
+  {
+   "name": "ARKitScenes-231366",
+   "image": "static/media/stills/ARKitScenes-231366.jpg",
+   "w": 1280,
+   "h": 960,
+   "query": null,
+   "classes": [
+    "cabinet",
+    "sink"
+   ],
+   "dataset": "ARKitScenes",
+   "n": 4
+  },
+  {
+   "name": "ARKitScenes-231975",
+   "image": "static/media/stills/ARKitScenes-231975.jpg",
+   "w": 1280,
+   "h": 960,
+   "query": null,
+   "classes": [
+    "sofa",
+    "table"
+   ],
+   "dataset": "ARKitScenes",
+   "n": 4
+  },
+  {
+   "name": "SUNRGBD-168393",
+   "image": "static/media/stills/SUNRGBD-168393.jpg",
+   "w": 1280,
+   "h": 929,
+   "query": null,
+   "classes": [
+    "chair"
+   ],
+   "dataset": "SUNRGBD",
+   "n": 5
+  },
+  {
+   "name": "SUNRGBD-168394",
+   "image": "static/media/stills/SUNRGBD-168394.jpg",
+   "w": 1280,
+   "h": 929,
+   "query": null,
+   "classes": [
+    "chair"
+   ],
+   "dataset": "SUNRGBD",
+   "n": 5
+  },
+  {
+   "name": "SUNRGBD-168396",
+   "image": "static/media/stills/SUNRGBD-168396.jpg",
+   "w": 1280,
+   "h": 929,
+   "query": null,
+   "classes": [
+    "chair"
+   ],
+   "dataset": "SUNRGBD",
+   "n": 6
+  },
+  {
+   "name": "SUNRGBD-168536",
+   "image": "static/media/stills/SUNRGBD-168536.jpg",
+   "w": 1280,
+   "h": 929,
+   "query": null,
+   "classes": [
+    "cabinet",
+    "chair",
+    "table"
+   ],
+   "dataset": "SUNRGBD",
+   "n": 6
+  },
+  {
+   "name": "SUNRGBD-168817",
+   "image": "static/media/stills/SUNRGBD-168817.jpg",
+   "w": 1280,
+   "h": 929,
+   "query": null,
+   "classes": [
+    "chair"
+   ],
+   "dataset": "SUNRGBD",
+   "n": 6
+  },
+  {
+   "name": "SUNRGBD-169976",
+   "image": "static/media/stills/SUNRGBD-169976.jpg",
+   "w": 1280,
+   "h": 929,
+   "query": null,
+   "classes": [
+    "chair",
+    "table"
+   ],
+   "dataset": "SUNRGBD",
+   "n": 5
+  },
+  {
+   "name": "instruction-13589",
+   "image": "static/media/stills/instruction-13589.jpg",
+   "w": 1280,
+   "h": 929,
+   "query": "I am getting ready to go to sleep and need something to support my head. Which soft items located to the left of the lamp should I use?",
+   "classes": [
+    "target"
+   ],
+   "dataset": "WorldGround3D-Bench",
+   "n": 5
+  },
+  {
+   "name": "instruction-14767",
+   "image": "static/media/stills/instruction-14767.jpg",
+   "w": 1280,
+   "h": 998,
+   "query": "the chairs near the table",
+   "classes": [
+    "target"
+   ],
+   "dataset": "WorldGround3D-Bench",
+   "n": 4
+  },
+  {
+   "name": "instruction-15877",
+   "image": "static/media/stills/instruction-15877.jpg",
+   "w": 1280,
+   "h": 960,
+   "query": "If people want to dine together around the table, which furniture items near it are available for sitting on?",
+   "classes": [
+    "target"
+   ],
+   "dataset": "WorldGround3D-Bench",
+   "n": 4
+  },
+  {
+   "name": "instruction-16531",
+   "image": "static/media/stills/instruction-16531.jpg",
+   "w": 1280,
+   "h": 929,
+   "query": "Two visitors need a place to sit down and rest near the potted plant, which pieces of maroon furniture could they use?",
+   "classes": [
+    "target"
+   ],
+   "dataset": "WorldGround3D-Bench",
+   "n": 2
+  },
+  {
+   "name": "instruction-17278",
+   "image": "static/media/stills/instruction-17278.jpg",
+   "w": 1280,
+   "h": 955,
+   "query": "If two people wanted to take a break and sit down together at the large white desk, which pieces of furniture near it would they use?",
+   "classes": [
+    "target"
+   ],
+   "dataset": "WorldGround3D-Bench",
+   "n": 2
+  },
+  {
+   "name": "instruction-7725",
+   "image": "static/media/stills/instruction-7725.jpg",
+   "w": 1280,
+   "h": 960,
+   "query": "the row of brown wooden kitchen cabinets mounted on the wall",
+   "classes": [
+    "target"
+   ],
+   "dataset": "WorldGround3D-Bench",
+   "n": 3
+  },
+  {
+   "name": "scannet-1150",
+   "image": "static/media/stills/scannet-1150.jpg",
+   "w": 1280,
+   "h": 956,
+   "query": null,
+   "classes": [
+    "chair"
+   ],
+   "dataset": "ScanNet",
+   "n": 2
+  },
+  {
+   "name": "scannet-4742",
+   "image": "static/media/stills/scannet-4742.jpg",
+   "w": 1280,
+   "h": 956,
+   "query": null,
+   "classes": [
+    "chair"
+   ],
+   "dataset": "ScanNet",
+   "n": 2
+  },
+  {
+   "name": "scannet-4829",
+   "image": "static/media/stills/scannet-4829.jpg",
+   "w": 1280,
+   "h": 956,
+   "query": null,
+   "classes": [
+    "chair",
+    "table"
+   ],
+   "dataset": "ScanNet",
+   "n": 3
+  }
+ ]
+}

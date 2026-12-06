@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="WorldGround3D: any-prompt monocular 3D grounding in the wild. Given an image and a free-form query, WorldGround3D finds every intended object and predicts its metric 3D box.">
+  <meta property="og:title" content="WorldGround3D: Any-Prompt Monocular 3D Grounding in the Wild">
+  <meta property="og:description" content="Reasoning in language space, lifting in geometry space. 1M+ training queries, a 17K human-reviewed benchmark, and a VLM-based model that decodes complete target sets in metric 3D.">
+  <meta property="og:image" content="static/images/teaser.jpg">
+  <title>WorldGround3D: Any-Prompt Monocular 3D Grounding in the Wild</title>
+  <link rel="icon" href="static/logos/vclab.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <script>try{if(!/nointro/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('wg-intro'))document.documentElement.classList.add('wg-intro')}catch(e){}</script>
+  <link rel="stylesheet" href="static/style.css">
+  <script src="static/main.js" defer></script>
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true">
+  <video muted playsinline preload="auto" poster="static/media/intro.jpg" src="static/media/intro.mp4"></video>
+  <div class="intro-copy"><span class="intro-mark">WorldGround<b>3D</b></span><span class="intro-sub">Any-prompt monocular 3D grounding <em>in the wild.</em></span></div>
+  <span class="intro-skip">Click to skip</span>
+</div>
+<script src="static/intro.js"></script>
+<a class="skip-link" href="#overview">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a class="brand" href="#hero"><img class="brand-polyu" src="static/logos/polyu-white.png" alt="The Hong Kong Polytechnic University" width="1002" height="192"><span>WorldGround<b>3D</b></span></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+    <nav id="main-nav" aria-label="Project navigation">
+      <a href="#film">Film</a><a href="#results">Results</a><a href="#overview">Overview</a><a href="#task">Task</a><a href="#data">Data</a><a href="#method">Method</a><a href="#gallery">Gallery</a><a href="#team">Team</a><a href="#bibtex">BibTeX</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="hero" aria-labelledby="project-title">
+    <div class="hero-stage">
+      <img class="hero-photo" src="static/images/polyu-innovation-tower.jpg" width="1280" height="1089" alt="" aria-hidden="true">
+      <div class="wrap hero-grid">
+        <div class="hero-main">
+          <p class="eyebrow"><span class="eyebrow-bar" aria-hidden="true"></span>Technical Report · 2026</p>
+          <h1 id="project-title"><span class="wordmark">WorldGround<span>3D</span></span><span class="positioning">Any-prompt monocular 3D grounding <em>in&nbsp;the&nbsp;wild.</em></span></h1>
+          <p class="hero-copy">Given a single image and a category, point, box, or free-form request, WorldGround3D finds <strong>every intended object</strong>&mdash;one, many, or none&mdash;and predicts its <strong>metric 3D box</strong>, on any camera.</p>
+          <p class="hero-flow" aria-label="Pipeline"><span>Image + any prompt</span><i aria-hidden="true">→</i><strong>Reason in language</strong><i aria-hidden="true">→</i><strong>Lift in geometry</strong><i aria-hidden="true">→</i><span>Metric 3D boxes</span></p>
+      <!-- TODO: replace Paper button with arXiv link at release. -->
+      <div class="project-links">
+        <span class="button pending" title="Coming soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8.5 13h7M8.5 16.5h5"/></svg>Paper <small>soon</small></span>
+        <a class="button primary" href="https://huggingface.co/spaces/VCLab-PolyU/WorldGround3D" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Demo</a>
+        <a class="button" href="https://github.com/PolyU-VCLab/WorldGround3D" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
+        <a class="button" href="https://huggingface.co/datasets/VCLab-PolyU/WorldGround3D-Bench" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h16M7 16.5V10M12 16.5V5M17 16.5v-4"/></svg>Benchmark</a>
+        <a class="button" href="https://huggingface.co/datasets/VCLab-PolyU/WorldGround3D-Data" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V5.5M4.5 12v6.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V12"/></svg>Data</a>
+        <a class="button" href="https://huggingface.co/VCLab-PolyU/WorldGround3D-2B" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>Model</a>
+      </div>
+        </div>
+        <ul class="hero-values" aria-label="Highlights">
+          <li><a href="#data"><span class="kicker">Bench</span><strong>17,371</strong><span class="unit">human-reviewed queries</span></a></li>
+          <li><a href="#data"><span class="kicker">Engine</span><strong>12</strong><span class="unit">3D sources&nbsp;→ queries</span></a></li>
+          <li><a href="#data"><span class="kicker">Dataset</span><strong>1M+</strong><span class="unit">VLM-verified training queries</span></a></li>
+          <li class="featured"><a href="#results"><span class="kicker">Model</span><strong>56.31</strong><span class="unit">ODS, <b>+14.3</b> over best baseline</span></a></li>
+        </ul>
+      </div>
+      <span class="hero-credit">Jockey Club Innovation Tower · PolyU</span>
+    </div>
+
+    <div class="wrap">
+      <div class="hero-authors">
+        <div>
+          <p class="author-list"><span><a href="https://scholar.google.com/citations?user=7TWugs4AAAAJ" target="_blank" rel="noopener">Shihao Wang</a><sup>1</sup><a class="gs" href="https://scholar.google.com/citations?user=7TWugs4AAAAJ" target="_blank" rel="noopener" aria-label="Shihao Wang on Google Scholar" title="Google Scholar"></a></span><span><a href="https://scholar.google.com/citations?user=SHfwPggAAAAJ" target="_blank" rel="noopener">Zhiyuan Qi</a><sup>1</sup><a class="gs" href="https://scholar.google.com/citations?user=SHfwPggAAAAJ" target="_blank" rel="noopener" aria-label="Zhiyuan Qi on Google Scholar" title="Google Scholar"></a></span><span><a href="https://scholar.google.com/citations?user=UAcIZ2kAAAAJ" target="_blank" rel="noopener">Xinyu Wei</a><sup>1</sup><a class="gs" href="https://scholar.google.com/citations?user=UAcIZ2kAAAAJ" target="_blank" rel="noopener" aria-label="Xinyu Wei on Google Scholar" title="Google Scholar"></a></span><span><a href="https://scholar.google.com/citations?user=j1ypDt8AAAAJ" target="_blank" rel="noopener">Yanjun Guo</a><sup>1</sup><a class="gs" href="https://scholar.google.com/citations?user=j1ypDt8AAAAJ" target="_blank" rel="noopener" aria-label="Yanjun Guo on Google Scholar" title="Google Scholar"></a></span><span><a href="https://scholar.google.com/citations?user=zAAYwRYAAAAJ" target="_blank" rel="noopener">Pengfei Wang</a><sup>1</sup><a class="gs" href="https://scholar.google.com/citations?user=zAAYwRYAAAAJ" target="_blank" rel="noopener" aria-label="Pengfei Wang on Google Scholar" title="Google Scholar"></a></span><span><a href="https://scholar.google.com/citations?user=9VhMC1QAAAAJ" target="_blank" rel="noopener">Xuyang Liu</a><sup>1</sup><a class="gs" href="https://scholar.google.com/citations?user=9VhMC1QAAAAJ" target="_blank" rel="noopener" aria-label="Xuyang Liu on Google Scholar" title="Google Scholar"></a></span><span><a href="https://scholar.google.com/citations?user=1VI_oYUAAAAJ" target="_blank" rel="noopener">Zhiding Yu</a><sup>2</sup><a class="gs" href="https://scholar.google.com/citations?user=1VI_oYUAAAAJ" target="_blank" rel="noopener" aria-label="Zhiding Yu on Google Scholar" title="Google Scholar"></a></span><span><a href="https://scholar.google.com/citations?user=tAK5l1IAAAAJ" target="_blank" rel="noopener">Lei Zhang</a><sup>1</sup><a class="gs" href="https://scholar.google.com/citations?user=tAK5l1IAAAAJ" target="_blank" rel="noopener" aria-label="Lei Zhang on Google Scholar" title="Google Scholar"></a></span></p>
+          <p class="affiliations"><span><sup>1</sup>The Hong Kong Polytechnic University</span><span><sup>2</sup>NVIDIA</span></p>
+        </div>
+        <div class="logo-row" aria-label="Affiliations">
+          <img class="logo-polyu" src="static/logos/polyu.png" alt="The Hong Kong Polytechnic University" width="1002" height="192">
+          <img class="logo-vclab" src="static/logos/vclab.jpg" alt="PolyU VCLab" width="1024" height="1024">
+          <i aria-hidden="true"></i>
+          <img class="logo-nvidia" src="static/logos/nvidia.svg" alt="NVIDIA" width="114" height="21">
+        </div>
+      </div>
+
+      <figure class="hero-figure">
+        <img src="static/images/teaser.jpg" width="2600" height="1293" alt="WorldGround3D overview: any prompt in, from categories, points and boxes to referring and reasoning queries, across tablets, RGB-D scanners, car camera rigs and any other camera." data-lightbox>
+        <figcaption class="figure-note"><b>WorldGround3D-1M</b> trains <b>WorldGround3D-Model</b>, evaluated on <b>WorldGround3D-Bench</b>: from direct prompts to referring and reasoning queries, across phones, RGB-D scanners, car rigs, and any other camera.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="film" aria-labelledby="film-title">
+    <div class="wrap">
+      <div class="section-intro split">
+        <div class="intro-head">
+          <p class="eyebrow">Film</p>
+          <h2 id="film-title">Any camera, any prompt, <span class="accent">in metric 3D.</span></h2>
+        </div>
+        <div class="intro-body">
+          <p>Real clips from phones, tablets, robots and cars implode into a perceived world, then each one is grounded in metric 3D by the latest checkpoint, cut bar by bar to the music. Three agents then put it to work on real footage: a robot heading to the nearest bench, an arm pouring into a clicked cup with the pixel-ray head, and a car deciding whether to overtake. The film closes with how the model works and where it stands.</p>
+        </div>
+      </div>
+      <figure class="figure-card film-card">
+        <div class="film-bar"><div class="film-lang" role="group" aria-label="Film language">
+          <button type="button" aria-pressed="true" data-src="static/media/film.mp4" data-poster="static/media/film.jpg">English</button>
+          <button type="button" aria-pressed="false" lang="zh-CN" data-src="static/media/film_zh.mp4" data-poster="static/media/film_zh.jpg">中文</button>
+        </div></div>
+        <video controls playsinline preload="metadata" poster="static/media/film.jpg" src="static/media/film.mp4" width="1920" height="1080"></video>
+      </figure>
+      <script>
+        (() => {
+          const fig = document.querySelector('.film-card'), v = fig.querySelector('video'), btns = fig.querySelectorAll('.film-lang button');
+          btns.forEach((b) => b.addEventListener('click', () => {
+            if (b.getAttribute('aria-pressed') === 'true') return;
+            const t = v.currentTime, playing = !v.paused;
+            btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+            v.poster = b.dataset.poster; v.src = b.dataset.src;
+            v.addEventListener('loadedmetadata', () => { if (t) v.currentTime = t; if (playing) v.play(); }, { once: true });
+          }));
+        })();
+      </script>
+    </div>
+  </section>
+
+  <section class="section tint" id="results" aria-labelledby="results-title">
+    <div class="wrap">
+      <div class="section-intro split">
+        <div class="intro-head">
+          <p class="eyebrow">Results</p>
+          <h2 id="results-title">Leading free-form 3D grounding, <span class="accent">without giving up detection.</span></h2>
+        </div>
+        <div class="intro-body">
+          <p>WorldGround3D reaches <strong>56.31 ODS</strong> on WorldGround3D-Bench, <strong>+14.3</strong> over WildDet3D-Agent and <strong>+25.6</strong> over Gemini&nbsp;4 Argon. It surpasses WildDet3D on Omni3D, on WildDet3D-Bench and in zero-shot transfer to unseen Argoverse&nbsp;2 and ScanNet.</p>
+        </div>
+      </div>
+
+      <div class="content-tabs" role="tablist" aria-label="Result tables">
+        <button role="tab" id="tab-bench" aria-controls="panel-bench" aria-selected="true">WorldGround3D-Bench</button>
+        <button role="tab" id="tab-ood" aria-controls="panel-ood" aria-selected="false" tabindex="-1">Zero-shot OOD</button>
+        <button role="tab" id="tab-omni" aria-controls="panel-omni" aria-selected="false" tabindex="-1">Omni3D</button>
+        <button role="tab" id="tab-wild" aria-controls="panel-wild" aria-selected="false" tabindex="-1">WildDet3D-Bench</button>
+        <button role="tab" id="tab-ablation" aria-controls="panel-ablation" aria-selected="false" tabindex="-1">Ablation</button>
+      </div>
+
+      <div id="panel-bench" role="tabpanel" aria-labelledby="tab-bench">
+        <div class="bench-layout">
+        <div class="chart-card">
+          <div class="chart-toolbar">
+            <div>
+              <span class="control-label" id="metric-label">Metric</span>
+              <div class="segmented" role="group" aria-labelledby="metric-label" id="metric-controls">
+                <button data-metric="ods" aria-pressed="true">Overall ODS</button><button data-metric="appear" aria-pressed="false">Appearance</button><button data-metric="spatial" aria-pressed="false">Spatial</button><button data-metric="intent" aria-pressed="false">Intent</button><button data-metric="comp" aria-pressed="false">Composition</button><button data-metric="ood" aria-pressed="false">OOD split</button><button data-metric="ap" aria-pressed="false">AP</button><button data-metric="zt" aria-pressed="false">Zero-target</button>
+              </div>
+            </div>
+            <div class="chart-legend"><span><i class="swatch g-prop"></i>Proprietary VLM</span><span><i class="swatch g-open"></i>Open-source VLM</span><span><i class="swatch g-det"></i>3D detector pipeline</span><span><i class="swatch g-ours"></i>WorldGround3D</span></div>
+          </div>
+          <div class="bars" id="bench-chart" aria-live="polite"></div>
+          <p class="chart-caption" id="bench-caption">ODS combines center-distance AP with translation, scale, and orientation errors. † uses predicted intrinsics K̂.</p>
+        </div>
+
+        <div class="finding-grid">
+          <article><span class="big-number">+14.3</span><h3>Over the cascaded pipeline.</h3><p>Cascading a 2D VLM into a 3D detector (WildDet3D-Agent) recovers semantics, but noisy 2D boxes corrupt 3D lifting. Lifting 2D-anchored queries end-to-end <strong>leads every query family</strong> with the lowest ATE and ASE.</p></article>
+          <article><span class="big-number">78.0%</span><h3>Zero-target rejection.</h3><p>WildDet3D and WildDet3D-Agent hallucinate boxes on 95.1% and 87.3% of zero-target queries. WorldGround3D rejects 78.0% with no parsing failures; VLMs that reject more often score far lower overall.</p></article>
+          <article><span class="big-number">52.45</span><h3>ODS on unseen domains.</h3><p>On the OOD split, ScanNet and Argoverse&nbsp;2 queries never seen in training, WorldGround3D scores 52.45 ODS, <strong>11.9 above</strong> WildDet3D-Agent.</p></article>
+        </div>
+        </div>
+
+        <details class="fine-details">
+          <summary>Full WorldGround3D-Bench table</summary>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th rowspan="2">Method</th><th colspan="4">Query family (ODS ↑)</th><th colspan="2">Domain (ODS ↑)</th><th colspan="6">Overall</th></tr>
+                <tr><th>Appear.</th><th>Spatial</th><th>Intent</th><th>Comp.</th><th>ID</th><th>OOD</th><th>AP ↑</th><th>ATE ↓</th><th>ASE ↓</th><th>AOE ↓</th><th>ZT ↑</th><th>ODS ↑</th></tr>
+              </thead>
+              <tbody>
+                <tr class="group-row"><th colspan="13">Proprietary commercial VLMs</th></tr>
+                <tr><th>GPT-6 Astra</th><td>15.14</td><td>21.98</td><td>28.81</td><td>21.22</td><td>21.51</td><td>28.71</td><td>20.61</td><td>0.776</td><td>0.764</td><td>0.722</td><td>41.79</td><td>22.61</td></tr>
+                <tr><th>Gemini 4 Argon</th><td>23.40</td><td>29.41</td><td>39.29</td><td>29.88</td><td>30.36</td><td>35.23</td><td>31.16</td><td>0.730</td><td>0.715</td><td>0.644</td><td>58.18</td><td>30.76</td></tr>
+                <tr class="group-row"><th colspan="13">Open-source generalist &amp; embodied VLMs</th></tr>
+                <tr><th>MiMo-Embodied-7B</th><td>0.61</td><td>0.62</td><td>1.24</td><td>0.62</td><td>1.03</td><td>0.43</td><td>0.27</td><td>0.991</td><td>0.984</td><td>0.982</td><td>37.25</td><td>0.85</td></tr>
+                <tr><th>HY-Embodied VLM 1.0</th><td>0.67</td><td>1.23</td><td>1.46</td><td>1.15</td><td>1.10</td><td>1.52</td><td>0.44</td><td>0.986</td><td>0.985</td><td>0.974</td><td>29.38</td><td>1.14</td></tr>
+                <tr><th>RynnBrain-1.1-9B</th><td>1.76</td><td>2.83</td><td>6.80</td><td>2.70</td><td>4.54</td><td>1.04</td><td>1.99</td><td>0.953</td><td>0.956</td><td>0.924</td><td>75.05</td><td>3.78</td></tr>
+                <tr><th>Nemotron-3.5-VL-120B</th><td>3.52</td><td>6.59</td><td>7.34</td><td>6.57</td><td>6.34</td><td>11.09</td><td>5.80</td><td>0.936</td><td>0.934</td><td>0.912</td><td class="second">78.41</td><td>6.53</td></tr>
+                <tr><th>Cosmos3-Nano Reasoner</th><td>15.19</td><td>14.85</td><td>22.51</td><td>15.15</td><td>15.67</td><td>20.36</td><td>16.11</td><td>0.820</td><td>0.848</td><td>0.829</td><td>51.48</td><td>16.46</td></tr>
+                <tr><th>Qwen3.5-9B</th><td>29.88</td><td>23.23</td><td>34.43</td><td>24.35</td><td>26.57</td><td>16.94</td><td>20.81</td><td>0.745</td><td>0.727</td><td>0.660</td><td>0.61</td><td>24.88</td></tr>
+                <tr><th>GLM-5.3</th><td>0.94</td><td>1.36</td><td>1.81</td><td>1.09</td><td>1.36</td><td>1.08</td><td>0.56</td><td>0.987</td><td>0.981</td><td>0.974</td><td>52.88</td><td>1.24</td></tr>
+                <tr><th>Kimi K3</th><td>10.53</td><td>14.77</td><td>17.10</td><td>14.23</td><td>13.99</td><td>18.36</td><td>14.03</td><td>0.859</td><td>0.847</td><td>0.839</td><td class="best">81.89</td><td>14.60</td></tr>
+                <tr class="group-row"><th colspan="13">Promptable 3D detector pipeline</th></tr>
+                <tr><th>WildDet3D</th><td class="second">48.99</td><td>39.20</td><td>37.76</td><td>37.41</td><td>37.55</td><td>35.00</td><td>29.53</td><td class="second">0.595</td><td class="second">0.647</td><td class="second">0.393</td><td>4.91</td><td>37.51</td></tr>
+                <tr><th>WildDet3D-Agent</th><td>46.28</td><td class="second">39.48</td><td class="second">47.22</td><td class="second">39.98</td><td class="second">42.40</td><td class="second">40.56</td><td class="second">47.91</td><td>0.644</td><td>0.712</td><td>0.558</td><td>12.67</td><td class="second">42.06</td></tr>
+                <tr class="group-row"><th colspan="13">Ours</th></tr>
+                <tr class="ours"><th>WorldGround3D</th><td class="best">57.81</td><td class="best">53.39</td><td class="best">60.98</td><td class="best">53.59</td><td class="best">56.89</td><td class="best">52.45</td><td class="best">59.15</td><td class="best">0.528</td><td class="best">0.504</td><td class="best">0.363</td><td>77.98</td><td class="best">56.31</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Bold: best; underlined: second best.</p>
+        </details>
+        <details class="fine-details">
+          <summary>Zero-target hallucination analysis</summary>
+          <figure class="figure-card" style="max-width:720px">
+            <img src="static/images/zt-analysis.png" width="2600" height="1972" loading="lazy" alt="Decomposition of all 3,788 zero-target queries into correct rejections, false positives, and parsing failures for each model." data-lightbox>
+            <figcaption>All 3,788 zero-target queries decomposed into correct rejections (max s &lt; 0.35 or empty output), false positives, and parsing / tool-call failures.</figcaption>
+          </figure>
+        </details>
+      </div>
+
+      <div id="panel-ood" role="tabpanel" aria-labelledby="tab-ood" hidden>
+        <p class="reading"><strong>Canonical virtual-depth lifting generalizes zero-shot to unseen domains.</strong> With category prompts on RGB only, WorldGround3D transfers to Argoverse&nbsp;2 (+6.2 ODS) and ScanNet (+6.3 ODS) over WildDet3D without target-domain depth priors, and leads every metric on both. Because depth is regressed at a canonical focal length and rescaled by the real camera, the same decoder serves telephoto car cameras and handheld RGB-D scans.</p>
+        <div class="ood-readout">
+          <div class="chart-card"><h3>Argoverse 2</h3><p>Outdoor OOD · ODS ↑</p><div class="bars" data-mini-chart="av2"></div></div>
+          <div class="chart-card"><h3>ScanNet</h3><p>Indoor OOD · ODS ↑</p><div class="bars" data-mini-chart="scannet"></div></div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th rowspan="2">Method</th><th colspan="5">Argoverse 2 (outdoor OOD)</th><th colspan="5">ScanNet (indoor OOD)</th></tr>
+              <tr><th>AP ↑</th><th>mATE ↓</th><th>mASE ↓</th><th>mAOE ↓</th><th>ODS ↑</th><th>AP ↑</th><th>mATE ↓</th><th>mASE ↓</th><th>mAOE ↓</th><th>ODS ↑</th></tr>
+            </thead>
+            <tbody>
+                <tr><th>Cube R-CNN</th><td>8.6</td><td>0.903</td><td>0.867</td><td>0.953</td><td>8.9</td><td>20.0</td><td>0.733</td><td>0.774</td><td>0.921</td><td>19.5</td></tr>
+                <tr><th>OVM3D-Det§</th><td>7.7</td><td>0.914</td><td>0.893</td><td>0.899</td><td>8.8</td><td>15.6</td><td>0.798</td><td>0.871</td><td>0.818</td><td>16.3</td></tr>
+                <tr><th>3D-MOOD Swin-B</th><td>14.7</td><td>0.755</td><td>0.680</td><td>0.580</td><td>23.8</td><td>28.8</td><td>0.612</td><td class="second">0.706</td><td>0.655</td><td>31.5</td></tr>
+                <tr><th>WildDet3D</th><td class="second">43.4</td><td class="second">0.714</td><td class="second">0.645</td><td class="second">0.526</td><td class="second">40.3</td><td class="second">56.5</td><td class="second">0.601</td><td>0.720</td><td class="second">0.437</td><td class="second">48.9</td></tr>
+                <tr class="ours"><th>WorldGround3D</th><td class="best">52.7</td><td class="best">0.662</td><td class="best">0.608</td><td class="best">0.520</td><td class="best">46.5</td><td class="best">63.8</td><td class="best">0.572</td><td class="best">0.669</td><td class="best">0.359</td><td class="best">55.2</td></tr>
+              </tbody>
+          </table>
+        </div>
+        <p class="table-note">§ Depth model trained on the target datasets.</p>
+      </div>
+
+      <div id="panel-omni" role="tabpanel" aria-labelledby="tab-omni" hidden>
+        <p class="reading"><strong>Free-form grounding preserves standard 3D detection.</strong> On Omni3D, WorldGround3D reaches 35.2 AP<sub>3D</sub> under category prompts and 38.4 AP<sub>3D</sub> under 2D-box prompts, +2.5 AP<sub>3D</sub><sup>in</sup> and +0.6 AP<sub>3D</sub><sup>out</sup> over WildDet3D. The remaining gaps are on Hypersim and nuScenes, where distant, densely packed objects would benefit from high-resolution ROI cropping.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th rowspan="2">Method</th><th colspan="5">Indoor</th><th colspan="3">Outdoor</th><th>Overall</th></tr>
+              <tr><th>SUN RGB-D</th><th>Hypersim</th><th>ARKit</th><th>Objectron</th><th>AP<sub>3D</sub><sup>in</sup> ↑</th><th>KITTI</th><th>nuScenes</th><th>AP<sub>3D</sub><sup>out</sup> ↑</th><th>AP<sub>3D</sub> ↑</th></tr>
+            </thead>
+            <tbody>
+                <tr class="group-row"><th colspan="10">Category prompt</th></tr>
+                <tr><th>Cube R-CNN</th><td>15.3</td><td>7.5</td><td>41.7</td><td>50.8</td><td>28.8</td><td>32.6</td><td>30.1</td><td>31.4</td><td>23.3</td></tr>
+                <tr><th>Uni-MODE</th><td>23.0</td><td>8.1</td><td>48.0</td><td>66.1</td><td>36.3</td><td>29.2</td><td class="best">36.0</td><td>32.6</td><td>28.2</td></tr>
+                <tr><th>OVMono3D‡</th><td>15.2</td><td>7.8</td><td>41.6</td><td>58.9</td><td>30.9</td><td>25.5</td><td>24.3</td><td>24.9</td><td>23.0</td></tr>
+                <tr><th>DetAny3D‡</th><td>19.0</td><td>7.2</td><td>46.1</td><td>54.4</td><td>31.7</td><td>31.6</td><td>31.0</td><td>31.3</td><td>24.9</td></tr>
+                <tr><th>3D-MOOD Swin-B</th><td>23.8</td><td>9.1</td><td>53.9</td><td class="second">67.9</td><td>38.7</td><td>31.4</td><td class="second">35.8</td><td>33.6</td><td>30.0</td></tr>
+                <tr><th>WildDet3D</th><td class="second">38.9</td><td class="best">16.5</td><td class="best">64.6</td><td>60.5</td><td class="second">45.1</td><td class="second">37.0</td><td>31.7</td><td class="second">34.4</td><td class="second">34.2</td></tr>
+                <tr class="ours"><th>WorldGround3D</th><td class="best">40.3</td><td class="second">12.0</td><td class="second">63.4</td><td class="best">68.1</td><td class="best">46.0</td><td class="best">40.1</td><td>34.1</td><td class="best">37.1</td><td class="best">35.2</td></tr>
+                <tr class="group-row"><th colspan="10">Visual prompt (ground-truth 2D box)</th></tr>
+                <tr><th>OVMono3D-LIFT</th><td>23.2</td><td>11.9</td><td>54.2</td><td class="second">63.5</td><td>38.2</td><td>31.4</td><td>32.5</td><td>32.0</td><td>29.6</td></tr>
+                <tr><th>DetAny3D</th><td class="best">46.1</td><td>16.0</td><td>50.6</td><td>56.8</td><td>42.4</td><td>38.7</td><td class="best">37.6</td><td>38.2</td><td>34.4</td></tr>
+                <tr><th>WildDet3D</th><td>43.1</td><td class="best">17.3</td><td class="second">66.6</td><td>60.8</td><td class="second">47.0</td><td class="second">44.3</td><td class="second">35.3</td><td class="second">39.8</td><td class="second">36.4</td></tr>
+                <tr class="ours"><th>WorldGround3D</th><td class="second">44.0</td><td class="second">16.9</td><td class="best">69.2</td><td class="best">68.0</td><td class="best">49.5</td><td class="best">45.9</td><td>34.8</td><td class="best">40.4</td><td class="best">38.4</td></tr>
+              </tbody>
+          </table>
+        </div>
+        <p class="table-note">‡ 2D boxes from Cube R-CNN detections.</p>
+      </div>
+
+      <div id="panel-wild" role="tabpanel" aria-labelledby="tab-wild" hidden>
+        <div class="panel-split">
+        <p class="reading"><strong>One decoder for text and box prompts.</strong> 2D-prior anchoring lets a single decoder unify prompt types, while diverse referring and reasoning supervision enriches visual&ndash;semantic alignment across rare and common classes. WorldGround3D outperforms WildDet3D under category (+3.7 AP<sub>cd</sub>) and 2D-box (+6.2 AP<sub>cd</sub>) prompts.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Method</th><th>AP<sub>r</sub> ↑</th><th>AP<sub>c</sub> ↑</th><th>AP<sub>f</sub> ↑</th><th>AP<sub>cd</sub> ↑</th></tr></thead>
+            <tbody>
+                <tr class="group-row"><th colspan="5">Category prompt</th></tr>
+                <tr><th>3D-MOOD</th><td>2.4</td><td>2.1</td><td>2.6</td><td>2.3</td></tr>
+                <tr><th>WildDet3D</th><td class="second">28.3</td><td class="second">21.6</td><td class="second">18.7</td><td class="second">22.6</td></tr>
+                <tr class="ours"><th>WorldGround3D</th><td class="best">33.7</td><td class="best">24.6</td><td class="best">22.1</td><td class="best">26.3</td></tr>
+                <tr class="group-row"><th colspan="5">Visual prompt (ground-truth 2D box)</th></tr>
+                <tr><th>OVMono3D-LIFT</th><td>7.4</td><td>8.8</td><td>5.1</td><td>7.7</td></tr>
+                <tr><th>DetAny3D</th><td>9.9</td><td>7.4</td><td>6.3</td><td>7.8</td></tr>
+                <tr><th>WildDet3D</th><td class="second">30.0</td><td class="second">24.2</td><td class="second">20.3</td><td class="second">24.8</td></tr>
+                <tr class="ours"><th>WorldGround3D</th><td class="best">36.6</td><td class="best">29.6</td><td class="best">27.8</td><td class="best">31.0</td></tr>
+              </tbody>
+          </table>
+        </div>
+        </div>
+        <p class="table-note">RGB input only. AP<sub>r</sub>, AP<sub>c</sub>, AP<sub>f</sub>: rare, common, and frequent classes.</p>
+      </div>
+
+      <div id="panel-ablation" role="tabpanel" aria-labelledby="tab-ablation" hidden>
+        <p class="reading">All design variants are trained on 10% of the training data. The bars show the change in WorldGround3D-Bench ODS and Argoverse&nbsp;2 ODS relative to the 10% baseline. <strong>Virtual depth is critical across cameras</strong> (&minus;19.58 ODS on Argoverse&nbsp;2 without it), <strong>object-centric surface lifting beats a dense pixel-depth head</strong>, and <strong>excluding WorldGround3D-1M costs 9.92 ODS</strong> on the benchmark while leaving category-level ScanNet unchanged.</p>
+        <div class="ood-readout">
+          <div class="chart-card"><h3>WorldGround3D-Bench</h3><p>Δ ODS vs. 10% baseline (50.87)</p><div class="bars" data-delta-chart="bench"></div></div>
+          <div class="chart-card"><h3>Argoverse 2</h3><p>Δ ODS vs. 10% baseline (45.28)</p><div class="bars" data-delta-chart="av2"></div></div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th rowspan="2">Variant</th><th colspan="5">WorldGround3D-Bench</th><th colspan="2">Omni3D (AP<sub>3D</sub>)</th><th colspan="2">OOD (ODS)</th></tr>
+              <tr><th>AP ↑</th><th>ATE ↓</th><th>ASE ↓</th><th>AOE ↓</th><th>ODS ↑</th><th>Cat. ↑</th><th>Box ↑</th><th>AV2 ↑</th><th>ScanNet ↑</th></tr>
+            </thead>
+            <tbody>
+                <tr class="group-row"><th colspan="10">Baseline, 10% data</th></tr>
+                <tr class="ours"><th>Baseline (10%)</th><td class="second">52.34</td><td class="second">0.564</td><td class="second">0.512</td><td class="second">0.441</td><td class="second">50.87</td><td class="second">28.95</td><td class="second">28.93</td><td class="second">45.28</td><td>53.13</td></tr>
+                <tr class="group-row"><th colspan="10">VLM &amp; decoding</th></tr>
+                <tr><th>Without multi-layer fuse</th><td>49.27</td><td>0.603</td><td>0.543</td><td>0.452</td><td>48.00</td><td>26.93</td><td>27.32</td><td>40.27</td><td>50.27</td></tr>
+                <tr><th>Without query denoising</th><td>48.79</td><td>0.595</td><td>0.545</td><td>0.468</td><td>47.59</td><td>25.46</td><td>26.68</td><td>39.12</td><td>49.86</td></tr>
+                <tr class="group-row"><th colspan="10">Camera &amp; depth</th></tr>
+                <tr><th>Without virtual depth</th><td>49.13</td><td>0.597</td><td>0.535</td><td>0.457</td><td>48.08</td><td>28.24</td><td>28.57</td><td>25.70</td><td>52.11</td></tr>
+                <tr class="group-row"><th colspan="10">Surface lifting</th></tr>
+                <tr><th>Without surface lifting</th><td>50.72</td><td>0.583</td><td>0.530</td><td>0.446</td><td>49.38</td><td>27.27</td><td>27.45</td><td>40.14</td><td>51.01</td></tr>
+                <tr><th>Pixel depth head</th><td>47.13</td><td>0.607</td><td>0.541</td><td>0.498</td><td>46.13</td><td>26.72</td><td>26.94</td><td>32.14</td><td>47.94</td></tr>
+                <tr class="group-row"><th colspan="10">Data &amp; scale</th></tr>
+                <tr><th>Without WorldGround3D-1M</th><td>38.07</td><td>0.612</td><td>0.584</td><td>0.489</td><td>40.95</td><td>27.61</td><td>28.00</td><td>41.13</td><td class="second">53.16</td></tr>
+                <tr class="ours"><th>Full data</th><td class="best">59.15</td><td class="best">0.528</td><td class="best">0.504</td><td class="best">0.363</td><td class="best">56.31</td><td class="best">35.16</td><td class="best">38.35</td><td class="best">46.50</td><td class="best">55.23</td></tr>
+              </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="overview" aria-labelledby="overview-title">
+    <div class="wrap">
+      <div class="section-intro split">
+        <div class="intro-head">
+          <p class="eyebrow">Overview</p>
+          <h2 id="overview-title">From <span class="accent">what to find</span> to <span class="accent">where it is</span>, in metric 3D.</h2>
+          <ul class="release-list" aria-label="Releases">
+            <li><b>WorldGround3D-1M</b><span>1,059,907 VLM-verified training queries from 12 sources</span></li>
+            <li><b>WorldGround3D-Bench</b><span>17,371 human-reviewed queries, in-domain + unseen OOD</span></li>
+            <li><b>WorldGround3D-Model</b><span>A VLM-based model that decodes complete target sets in metric 3D</span></li>
+          </ul>
+        </div>
+        <div class="intro-body">
+          <p>Driven by large-scale, multi-domain 3D data, recent monocular 3D detectors generalize across novel categories, scenes, and cameras. However, most of them only support simple, direct prompts such as category names, points, or boxes. <strong>Natural requests often specify targets implicitly</strong>: they describe objects by appearance and spatial relations, indicate them through intent, or compose multiple constraints that current detectors struggle to handle.</p>
+          <p>We present <strong>WorldGround3D</strong>, an any-prompt monocular 3D grounding system in the wild: given an image and a free-form language query, it identifies all intended objects and predicts their metric 3D boxes. Our <strong>WorldGround3D Engine</strong> converts 3D detection annotations into referring and reasoning queries with verified target sets, yielding <strong>WorldGround3D-1M</strong> (over 1M training queries) and <strong>WorldGround3D-Bench</strong>, a 17K-query human-reviewed benchmark. <strong>WorldGround3D-Model</strong> interprets visual and language prompts with a VLM and decodes the complete target set in parallel.</p>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <caption><b>Comparison of 3D grounding settings.</b> WorldGround3D is the only framework that simultaneously supports in-the-wild monocular RGB input, direct prompts, referring and reasoning queries, and end-to-end metric 3D box prediction. <span class="yes">✓</span> supported · <span class="part">◐</span> partial · <span class="no">✗</span> not supported.</caption>
+          <thead>
+            <tr><th rowspan="2">Method</th><th rowspan="2">Input</th><th rowspan="2">In-the-wild</th><th colspan="2">Direct prompt</th><th colspan="2">Language query</th><th rowspan="2">Metric 3D</th><th rowspan="2">End-to-end</th></tr>
+            <tr><th>Category</th><th>Point / box</th><th>Refer</th><th>Reason / intent</th></tr>
+          </thead>
+          <tbody>
+            <tr class="group-row"><th colspan="9">Monocular 3D detection</th></tr>
+            <tr><th>Cube R-CNN / Omni3D</th><td>mono RGB</td><td class="part">◐</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th>DetAny3D</th><td>mono RGB</td><td class="yes">✓</td><td class="part">◐</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th>WildDet3D</th><td>mono RGB (+D)</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr class="group-row"><th colspan="9">3D grounding / VLM</th></tr>
+            <tr><th>ScanRefer / Multi3DRefer</th><td>3D scan</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th>ScanReason</th><td>3D scan</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th>Mono3DVG</th><td>mono (KITTI)</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th>Cube-LLM</th><td>mono RGB</td><td class="part">◐</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="part">◐</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr class="group-row"><th colspan="9">2D VLM → 3D</th></tr>
+            <tr><th>WildDet3D-Agent</th><td>mono RGB</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✗</td></tr>
+            <tr class="ours"><th>WorldGround3D (ours)</th><td>mono RGB</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint" id="task" aria-labelledby="task-title">
+    <div class="wrap">
+      <div class="section-intro split">
+        <div class="intro-head">
+          <p class="eyebrow">01 · Any-prompt grounding</p>
+          <h2 id="task-title">Any prompt in. <span class="accent">Every intended object out.</span></h2>
+        </div>
+        <div class="intro-body">
+          <p>Real requests are rarely category names. &ldquo;Find something I can sit on while working at the desk&rdquo; needs both functional and spatial reasoning, and may refer to <strong>one, several, or no objects</strong>. WorldGround3D unifies direct prompts and referring/reasoning queries under one model that returns the complete target set in metric 3D.</p>
+        </div>
+      </div>
+
+      <div class="prompt-explorer" id="prompt-explorer">
+        <div class="prompt-stage">
+          <img id="prompt-image" src="static/images/prompts/category.jpg" alt="Prediction for the selected prompt">
+        </div>
+        <div class="prompt-panel">
+          <div>
+            <span class="control-label" id="direct-label">Direct prompts</span>
+            <div class="chip-group" role="group" aria-labelledby="direct-label" data-prompt-group></div>
+          </div>
+          <div>
+            <span class="control-label" id="reason-label">Referring &amp; reasoning queries</span>
+            <div class="chip-group" role="group" aria-labelledby="reason-label" data-prompt-group></div>
+          </div>
+          <div class="prompt-readout" aria-live="polite">
+            <span class="family" id="prompt-family">Direct · Category</span>
+            <p class="query" id="prompt-query"></p>
+            <p class="encoding" id="prompt-encoding"></p>
+          </div>
+        </div>
+      </div>
+      <noscript><p class="reading">Enable JavaScript to switch between prompt examples.</p></noscript>
+    </div>
+  </section>
+
+  <section class="section" id="data" aria-labelledby="data-title">
+    <div class="wrap">
+      <div class="section-intro split">
+        <div class="intro-head">
+          <p class="eyebrow">02 · Data engine &amp; benchmark</p>
+          <h2 id="data-title">Turning 3D detection data into <span class="accent">verified language queries.</span></h2>
+        </div>
+        <div class="intro-body">
+          <p>Existing 3D grounding datasets are domain-specific, and 3D detection datasets lack free-form queries. The <strong>WorldGround3D Engine</strong> aggregates 12 public sources with 3D cuboid annotations, from household interiors to urban streets, and converts them into referring and reasoning queries with verified sets of zero, one, and multiple targets.</p>
+        </div>
+      </div>
+
+      <figure class="figure-card">
+        <img src="static/images/data-engine.jpg" width="2600" height="1350" loading="lazy" alt="Data construction pipeline: 3D assets from 12 sources, two-stage VLM annotation with query generation and set-of-mark verification, positive and zero-target branches, and multi-round human review for the benchmark." data-lightbox>
+        <figcaption><b>Data construction pipeline.</b> A two-stage VLM engine generates free-form queries over existing 3D annotations and independently verifies their targets, producing positive and zero-target queries at scale; benchmark queries are further refined by multi-round human cross-checking.</figcaption>
+      </figure>
+
+      <div class="steps">
+        <article class="step-card">
+          <span class="mini-number" data-step="1">Stage 1 · Generation</span>
+          <h3>Scheduled query generation.</h3>
+          <p>For positive queries, the VLM sees the image with annotated categories and instance counts; <strong>a scheduler controls query type and target cardinality</strong> to promote diversity. Zero-target queries are written from the raw image only, spanning category, attribute, relation, and compositional negatives.</p>
+        </article>
+        <article class="step-card">
+          <span class="mini-number" data-step="2">Stage 2 · Verification</span>
+          <h3>Set-of-mark target checking.</h3>
+          <p>Candidate 3D cuboids are projected onto the image with instance IDs. An independent VLM call selects the target IDs; <strong>a query survives only if its IDs are valid and match the scheduled cardinality</strong>, binding verified IDs directly to ground-truth 3D boxes. Zero-target queries are re-checked on the unmarked image.</p>
+        </article>
+        <article class="step-card">
+          <span class="mini-number" data-step="3">Benchmark · Human review</span>
+          <h3>Five reviewers, multiple rounds.</h3>
+          <p><a href="https://huggingface.co/datasets/VCLab-PolyU/WorldGround3D-Bench" target="_blank" rel="noopener">WorldGround3D-Bench</a> is built on <strong>held-out scenes and driving sequences</strong>, plus two unseen OOD datasets (ScanNet, Argoverse&nbsp;2). Five trained reviewers inspect every query against the image and projected boxes.</p>
+          <div class="review-bar" aria-hidden="true"><span style="width:72%"></span><span style="width:19%"></span><span style="width:9%"></span></div>
+          <p class="review-legend"><span><b>72%</b> accepted</span><span><b>19%</b> rewritten</span><span><b>9%</b> dropped</span></p>
+        </article>
+      </div>
+
+      <div class="stat-band">
+        <div><strong>12</strong><span>3D sources: 5 indoor, 5 outdoor, 2 synthetic</span></div>
+        <div><strong>1,059,907</strong><span>VLM-verified training queries</span></div>
+        <div><strong>17,371</strong><span>human-reviewed benchmark queries</span></div>
+        <div><strong>22%</strong><span>zero-target queries in the benchmark, to stress-test hallucination</span></div>
+        <div><strong>&lt;1 → 64+ m</strong><span>target depth, from room scale to street scale</span></div>
+      </div>
+
+      <div class="data-pair">
+      <div class="family-card">
+        <div class="family-head"><h3>WorldGround3D-Bench query families</h3><span>17,371 queries · 14,861 in-domain + 2,510 OOD (ScanNet 1,561 · Argoverse&nbsp;2 949)</span></div>
+        <div class="family-bar" role="img" aria-label="Spatial 5,026; Intent 4,617; Zero-target 3,788; Composition 2,947; Appearance 993">
+          <span class="f-spatial" style="width:28.93%">Spatial</span><span class="f-intent" style="width:26.58%">Intent</span><span class="f-zt" style="width:21.81%">Zero-target</span><span class="f-comp" style="width:16.95%">Composition</span><span class="f-appear" style="width:5.72%"></span>
+        </div>
+        <div class="family-legend">
+          <div><i class="f-spatial"></i>Spatial<b>5,026</b></div>
+          <div><i class="f-intent"></i>Intent<b>4,617</b></div>
+          <div><i class="f-zt"></i>Zero-target<b>3,788</b></div>
+          <div><i class="f-comp"></i>Composition<b>2,947</b></div>
+          <div><i class="f-appear"></i>Appearance<b>993</b></div>
+        </div>
+      </div>
+
+      <figure class="figure-card">
+        <img src="static/images/dataset-stats.png" width="2600" height="589" loading="lazy" alt="Dataset statistics: training queries per source, number of targets per query, query length, and target depth distributions." data-lightbox>
+        <figcaption><b>Statistics.</b> (a) Training queries per source. (b) Targets per query: 27% of training queries have two targets, and zero-target queries rise from 4.6% in training to 22% in the benchmark. (c) Queries average 14.6 words in training and 13.5 in the benchmark. (d) Depth of target box centers.</figcaption>
+      </figure>
+      </div>
+
+      <details class="fine-details">
+        <summary>A worked example from the data engine</summary>
+        <figure class="figure-card">
+          <img src="static/images/engine-example.png" width="2600" height="1052" loading="lazy" alt="Example of the WorldGround3D Engine: query generation, set-of-mark verification, and the resulting verified 3D targets." data-lightbox>
+        </figure>
+      </details>
+    </div>
+  </section>
+
+  <section class="section tint" id="method" aria-labelledby="method-title">
+    <div class="wrap">
+      <div class="section-intro split">
+        <div class="intro-head">
+          <p class="eyebrow">03 · WorldGround3D-Model</p>
+          <h2 id="method-title">Reasoning in language space, <span class="accent">lifting in geometry space.</span></h2>
+        </div>
+        <div class="intro-body">
+          <p>A LoRA-adapted VLM interprets categories, visual prompts, and free-form queries; a parallel 3D decoder turns its hidden states into the complete target set and lifts each target into metric 3D. Retaining candidates with targetness <strong>s ≥ 0.35</strong> lets a single prompt select zero, one, or many objects.</p>
+        </div>
+      </div>
+
+      <figure class="figure-card">
+        <img src="static/images/method.jpg" width="2600" height="655" loading="lazy" alt="Model overview: Qwen3.5-2B with LoRA, camera head and multi-layer fuse, a 3D decoder with 2D-anchored queries, a detection head, and train-only geometry-consistent lifting, producing metric 3D boxes." data-lightbox>
+        <figcaption><b>Overview.</b> The Fuse module aggregates multi-layer VLM features which, with camera conditioning, drive 2D-anchored queries to decode the complete target set in parallel and lift it into metric 3D. Geometry-consistent surface supervision is used only during training.</figcaption>
+      </figure>
+
+      <div class="method-rows">
+        <article class="method-row">
+          <div><span class="mini-number">Design 1</span><h3>2D-prior anchoring.</h3></div>
+          <p>Each query is bound to a normalized <strong>image-plane anchor</strong>&mdash;learned for language prompts, initialized at the point or box center for visual prompts. This unifies heterogeneous prompts into a shared 2D reference and <strong>reduces 3D lifting to estimating depth, size, and orientation along the camera ray</strong>. Queries are refined by a DETR decoder with contrastive denoising to stabilize bipartite matching.</p>
+        </article>
+        <article class="method-row">
+          <div><span class="mini-number">Design 2</span><h3>Canonical virtual depth.</h3></div>
+          <p>To resolve scale&ndash;depth ambiguity across heterogeneous cameras, the head predicts <strong>virtual depth under a canonical focal length f<sub>ref</sub> = 900</strong>, rescaled by the true focal length and back-projected along the camera ray. An auxiliary camera head predicts K̂ whenever intrinsics are missing, so the same model runs on <strong>calibrated and uncalibrated images</strong>.</p>
+        </article>
+        <article class="method-row">
+          <div><span class="mini-number">Design 3</span><h3>Geometry-consistent lifting.</h3></div>
+          <p>Box labels supervise depth only at the object center, which often lies in empty space. Instead of a dense pixel-depth head, each query is supervised with <strong>up to 16 visible surface points</strong> back-projected from depth and filtered to its ground-truth 3D box. A lightweight train-only head predicts these points relative to the box center, so gradients flow into center and depth; <strong>it is discarded at inference</strong>.</p>
+        </article>
+      </div>
+
+      <div class="spec-row" aria-label="Model facts">
+        <span><b>Qwen3.5-2B</b> + all-linear LoRA (r = 16)</span>
+        <span><b>600</b> parallel queries for language prompts</span>
+        <span>One query per <b>point / box</b> prompt</span>
+        <span>Uses <b>K</b> for metric decoding when given</span>
+        <span>Predicts <b>K̂</b> when it is not</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="gallery" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <div class="section-intro">
+        <p class="eyebrow">04 · Visualization</p>
+        <h2 id="gallery-title">From one disambiguated object <span class="accent">to 44 in a single pass.</span></h2>
+      </div>
+
+      <div class="content-tabs" role="tablist" aria-label="Qualitative results">
+        <button role="tab" id="gtab-main" aria-controls="gpanel-main" aria-selected="true">Highlights</button>
+        <button role="tab" id="gtab-cal" aria-controls="gpanel-cal" aria-selected="false" tabindex="-1">vs. baselines · calibrated</button>
+        <button role="tab" id="gtab-web" aria-controls="gpanel-web" aria-selected="false" tabindex="-1">vs. baselines · web images</button>
+        <button role="tab" id="gtab-dense" aria-controls="gpanel-dense" aria-selected="false" tabindex="-1">vs. baselines · dense scenes</button>
+        <button role="tab" id="gtab-fail" aria-controls="gpanel-fail" aria-selected="false" tabindex="-1">Failure cases</button>
+      </div>
+
+      <div id="gpanel-main" role="tabpanel" aria-labelledby="gtab-main">
+        <div class="gallery-split wide">
+          <div><p class="reading"><strong>Text queries only.</strong> On referring and reasoning queries, WorldGround3D interprets attributes, spatial relations, and implicit functional intent, returning a single disambiguated object or the complete multi-target set. In dense scenes, parallel set decoding localizes <strong>30&ndash;44 overlapping instances in one forward pass</strong>. On uncalibrated web images, predicted K̂ with canonical virtual depth recovers plausible metric cuboids without target-domain priors.</p></div>
+          <figure class="gallery-figure"><img src="static/images/vis-main.jpg" width="2200" height="828" loading="lazy" alt="Qualitative results: referring and reasoning, dense scenes, and web images." data-lightbox></figure>
+        </div>
+      </div>
+      <div id="gpanel-cal" role="tabpanel" aria-labelledby="gtab-cal" hidden>
+        <div class="gallery-split">
+          <div><p class="reading"><strong>Picking the right objects.</strong> Against Gemini&nbsp;4 Argon and WildDet3D with identical RGB inputs and ground-truth K: on spatial, attribute, multi-target intent, and open-vocabulary queries (rows 1&ndash;4), WildDet3D produces false positives and background boxes while WorldGround3D finds the intended set. On category-free 2D-box and 2D-point prompts (rows 5&ndash;6), both detectors align tightly in metric 3D while Gemini drifts in depth, scale, or orientation.</p></div>
+          <figure class="gallery-figure"><img src="static/images/comp-calibrated.jpg" width="2200" height="2645" loading="lazy" alt="Side-by-side comparisons with Gemini 4 Argon, WildDet3D, WorldGround3D, and ground truth on calibrated benchmarks." data-lightbox></figure>
+        </div>
+      </div>
+      <div id="gpanel-web" role="tabpanel" aria-labelledby="gtab-web" hidden>
+        <div class="gallery-split">
+          <div><p class="reading"><strong>Uncalibrated web images.</strong> Each model estimates its own intrinsics K̂ from RGB alone, across visual (row 1), referring/reasoning (rows 2&ndash;3), and open-vocabulary category (row 4) prompts. WorldGround3D keeps its geometric accuracy under complex instructions and self-estimated cameras.</p></div>
+          <figure class="gallery-figure"><img src="static/images/comp-web.jpg" width="2200" height="2304" loading="lazy" alt="Side-by-side comparisons on uncalibrated web images." data-lightbox></figure>
+        </div>
+      </div>
+      <div id="gpanel-dense" role="tabpanel" aria-labelledby="gtab-dense" hidden>
+        <div class="gallery-split">
+          <div><p class="reading"><strong>Dense multi-object detection.</strong> In crowded benchmark scenes (cases 1&ndash;2, ground-truth K) and multi-target web scenes (cases 3&ndash;6, estimated K̂), parallel set decoding recovers targets with coherent 3D scale and depth ordering, where Gemini&nbsp;4 Argon floats cuboids around people and misaligns cups and chairs, while matching or surpassing WildDet3D&rsquo;s recall.</p></div>
+          <figure class="gallery-figure"><img src="static/images/comp-dense.jpg" width="2200" height="2120" loading="lazy" alt="Side-by-side comparisons on dense and multi-target scenes." data-lightbox></figure>
+        </div>
+      </div>
+      <div id="gpanel-fail" role="tabpanel" aria-labelledby="gtab-fail" hidden>
+        <div class="gallery-split wide">
+          <div><p class="reading"><strong>Where it still fails.</strong> A distant pillar is localized at a plausible 42.3&nbsp;m but scores just below threshold; an implicit seating query fires on museum plinths; relational queries can leak a box onto the anchor or the symmetric counterpart; an excavator yields both the machine and its bucket; and extreme crowd occlusion leaves only two confident detections.</p>
+        <p class="limit-note"><strong>Limitation.</strong> The model relies on standard VLM downsampling without specialized long-range designs, so distant targets such as far vehicles retain coarse visual cues. Adaptive zoom-in is left for future work.</p></div>
+          <figure class="gallery-figure"><img src="static/images/failure-cases.jpg" width="2200" height="1409" loading="lazy" alt="Representative failure modes on web images." data-lightbox></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photos are Google Scholar profile pictures (Zhiyuan Qi supplied directly); Yanjun Guo has none yet and keeps initials. -->
+  <section class="section tint" id="team" aria-labelledby="team-title">
+    <div class="wrap team-layout">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-bar" aria-hidden="true"></span>People</p>
+        <h2 id="team-title">Team</h2>
+        <div class="team-grid">
+          <figure class="team-member"><img class="team-photo" src="static/team/7TWugs4AAAAJ.jpg" width="128" height="128" loading="lazy" alt="Shihao Wang"><figcaption class="team-name"><a href="https://scholar.google.com/citations?user=7TWugs4AAAAJ" target="_blank" rel="noopener">Shihao Wang</a><sup>1</sup><a class="gs" href="https://scholar.google.com/citations?user=7TWugs4AAAAJ" target="_blank" rel="noopener" aria-label="Shihao Wang on Google Scholar" title="Google Scholar"></a></figcaption></figure>
+          <figure class="team-member"><img class="team-photo" src="static/team/SHfwPggAAAAJ.jpg" width="128" height="128" loading="lazy" alt="Zhiyuan Qi"><figcaption class="team-name"><a href="https://scholar.google.com/citations?user=SHfwPggAAAAJ" target="_blank" rel="noopener">Zhiyuan Qi</a><sup>1</sup><a class="gs" href="https://scholar.google.com/citations?user=SHfwPggAAAAJ" target="_blank" rel="noopener" aria-label="Zhiyuan Qi on Google Scholar" title="Google Scholar"></a></figcaption></figure>
+          <figure class="team-member"><img class="team-photo" src="static/team/UAcIZ2kAAAAJ.jpg" width="128" height="128" loading="lazy" alt="Xinyu Wei"><figcaption class="team-name"><a href="https://scholar.google.com/citations?user=UAcIZ2kAAAAJ" target="_blank" rel="noopener">Xinyu Wei</a><sup>1</sup><a class="gs" href="https://scholar.google.com/citations?user=UAcIZ2kAAAAJ" target="_blank" rel="noopener" aria-label="Xinyu Wei on Google Scholar" title="Google Scholar"></a></figcaption></figure>
+          <figure class="team-member"><div class="team-photo" aria-hidden="true">YG</div><figcaption class="team-name"><a href="https://scholar.google.com/citations?user=j1ypDt8AAAAJ" target="_blank" rel="noopener">Yanjun Guo</a><sup>1</sup><a class="gs" href="https://scholar.google.com/citations?user=j1ypDt8AAAAJ" target="_blank" rel="noopener" aria-label="Yanjun Guo on Google Scholar" title="Google Scholar"></a></figcaption></figure>
+          <figure class="team-member"><img class="team-photo" src="static/team/zAAYwRYAAAAJ.jpg" width="128" height="128" loading="lazy" alt="Pengfei Wang"><figcaption class="team-name"><a href="https://scholar.google.com/citations?user=zAAYwRYAAAAJ" target="_blank" rel="noopener">Pengfei Wang</a><sup>1</sup><a class="gs" href="https://scholar.google.com/citations?user=zAAYwRYAAAAJ" target="_blank" rel="noopener" aria-label="Pengfei Wang on Google Scholar" title="Google Scholar"></a></figcaption></figure>
+          <figure class="team-member"><img class="team-photo" src="static/team/9VhMC1QAAAAJ.jpg" width="128" height="128" loading="lazy" alt="Xuyang Liu"><figcaption class="team-name"><a href="https://scholar.google.com/citations?user=9VhMC1QAAAAJ" target="_blank" rel="noopener">Xuyang Liu</a><sup>1</sup><a class="gs" href="https://scholar.google.com/citations?user=9VhMC1QAAAAJ" target="_blank" rel="noopener" aria-label="Xuyang Liu on Google Scholar" title="Google Scholar"></a></figcaption></figure>
+          <figure class="team-member"><img class="team-photo" src="static/team/1VI_oYUAAAAJ.jpg" width="128" height="128" loading="lazy" alt="Zhiding Yu"><figcaption class="team-name"><a href="https://scholar.google.com/citations?user=1VI_oYUAAAAJ" target="_blank" rel="noopener">Zhiding Yu</a><sup>2</sup><a class="gs" href="https://scholar.google.com/citations?user=1VI_oYUAAAAJ" target="_blank" rel="noopener" aria-label="Zhiding Yu on Google Scholar" title="Google Scholar"></a></figcaption></figure>
+          <figure class="team-member"><img class="team-photo" src="static/team/tAK5l1IAAAAJ.jpg" width="128" height="128" loading="lazy" alt="Lei Zhang"><figcaption class="team-name"><a href="https://scholar.google.com/citations?user=tAK5l1IAAAAJ" target="_blank" rel="noopener">Lei Zhang</a><sup>1</sup><a class="gs" href="https://scholar.google.com/citations?user=tAK5l1IAAAAJ" target="_blank" rel="noopener" aria-label="Lei Zhang on Google Scholar" title="Google Scholar"></a></figcaption></figure>
+        </div>
+        <p class="team-affiliations"><sup>1</sup>The Hong Kong Polytechnic University · <sup>2</sup>NVIDIA</p>
+      </div>
+      <a class="campus-card" href="https://polyu-vclab.github.io/" target="_blank" rel="noopener">
+        <img src="static/images/polyu-innovation-tower.jpg" width="819" height="697" loading="lazy" alt="Jockey Club Innovation Tower, The Hong Kong Polytechnic University">
+        <span class="campus-copy">
+          <span class="campus-kicker">香港理工大學 · PolyU</span>
+          <strong>Visual Computing Lab</strong>
+          <span>The Hong Kong Polytechnic University</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="bibtex" aria-labelledby="bibtex-title">
+    <div class="wrap">
+      <div class="citation-heading"><h2 id="bibtex-title">BibTeX</h2><button class="button small" id="copy-bibtex" type="button">Copy BibTeX</button></div>
+      <!-- TODO: update authors and arXiv id at release. -->
+      <pre class="citation-code"><code id="bibtex-code">@article{worldground3d2026,
+  title   = {{WorldGround3D}: Any-Prompt Monocular 3D Grounding in the Wild},
+  author  = {Wang, Shihao and Qi, Zhiyuan and Wei, Xinyu and Guo, Yanjun and Wang, Pengfei and Liu, Xuyang and Yu, Zhiding and Zhang, Lei},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</code></pre>
+      <span id="copy-status" role="status"></span>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top"><img class="footer-polyu" src="static/logos/polyu-white.png" alt="The Hong Kong Polytechnic University" width="1002" height="192"><span>WorldGround3D · PolyU Visual Computing Lab</span><a href="#hero">Back to top ↑</a></div>
+    <p>© 2026 The Hong Kong Polytechnic University</p>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged figure">
+  <button type="button" aria-label="Close" data-close>×</button>
+  <img alt="">
+</dialog>
+</body>
+</html>
